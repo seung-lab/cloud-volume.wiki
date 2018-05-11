@@ -10,6 +10,9 @@ array[:] = 1
 # Delete the backing file for it.
 # You need to do this to keep your RAM free.
 unlink("my-example")
+
+# Close mmap file handle to really free memory
+del array 
 ```
 
 ## The Problem
