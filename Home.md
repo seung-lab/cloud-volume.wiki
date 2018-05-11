@@ -2,6 +2,11 @@ Sharpen your CloudVolume skills.
 
 Every skill you learn here will help bring us all closer to the day when you can learn by streaming data straight into your brain.
 
+## Basic Topics
+
+- [Vec & Bbox](https://github.com/seung-lab/cloud-volume/wiki/Vec-&-Bbox)
+- [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
+
 ## Advanced Topics
 
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
