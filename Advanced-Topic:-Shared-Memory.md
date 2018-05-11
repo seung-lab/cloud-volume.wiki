@@ -1,10 +1,10 @@
 ```
-# LISTING 1: How to use Raw CloudVolume Shared Memory
+# LISTING 1: How to Use Raw CloudVolume Shared Memory
 from cloudvolume.sharedmemory import ndarray, unlink
 import numpy as np
 
 # Create a shared memory numpy array
-array = ndarray(shape=(10,10,10), dtype=np.uint8, location="my-example")
+fh, array = ndarray(shape=(10,10,10), dtype=np.uint8, location="my-example")
 array[:] = 1
 
 # Delete the backing file for it.
@@ -12,7 +12,7 @@ array[:] = 1
 unlink("my-example")
 
 # Close mmap file handle to really free memory
-del array 
+fh.close()
 ```
 
 ## The Problem
@@ -37,11 +37,21 @@ If a shared memory segment is just a file on RAM or disk, then we can create num
 
 ```
 # LISTING 2: How to mmap a Shared Numpy Array
+import numpy as np
+import posix_ipc
+
 shared = posix_ipc.SharedMemory(location, flags=flags, size=size)
 array_like = mmap.mmap(shared.fd, shared.size)
 os.close(shared.fd)
 renderbuffer = np.ndarray(buffer=array_like, dtype=dtype, shape=shape, order=order, **kwargs)
 ```
+What's going on? Let's walk through it line-by-line.
 
+1. A shared memory file called `/dev/shm/$location` is created or resized with $size bytes.
+2. Use the file descriptor (`fd`) to mmap the file into an array-like entity.
+3. Close the shared memory file handle, the mmap opened its own; no need to track two of them.
+4. Create a numpy.ndarray backed by the raw array buffer we created
+
+This numpy array will remain writable until the mmap file handle is closed (`array_like.close()`) at which point further writes will crash the program. 
 
 Sharing is caring sis.  
