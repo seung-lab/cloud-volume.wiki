@@ -15,6 +15,8 @@ unlink("my-example")
 fh.close()
 ```
 
+*Docker containers require special treatment see below.*
+
 ## The Problem
 
 1. We want to fully utilize our hardware to upload and download as fast as possible via multiprocessing.
@@ -83,5 +85,6 @@ If you are using parallel > 1, you are using shared memory. By default Docker co
 ```
 docker run --shm-size="4g" ....
 ```
+&mdash;
 
 *Sharing is caring.*
