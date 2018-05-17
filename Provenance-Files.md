@@ -1,3 +1,10 @@
+```
+vol = CloudVolume(...)
+vol.provenance.description = "Male Mouse, 3 day old. Test collection of S1."
+vol.provenance.owners = [ 'labtech@myuni.edu', 'mypi@myuni.edu' ] 
+vol.commit_provenance()
+```
+
 After the passage of time, it can be difficult to remember why a data layer was created and what parameters were used in its creation. For newcomers, they may not even know whom to ask questions of.  
 
 `provenance` files fill this gap by providing easily discoverable (it's next to the `info` file) machine and human readable JSON metadata about the data layer. CloudVolume provides facilities for editing these files via the `vol.provenance` attribute. 
