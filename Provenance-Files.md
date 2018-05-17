@@ -1,7 +1,7 @@
 ```
 vol = CloudVolume(...)
 vol.provenance.description = "Male Mouse, 3 day old. Test collection of S1."
-vol.provenance.owners = [ 'labtech@myuni.edu', 'mypi@myuni.edu' ] 
+vol.provenance.owners = [ 'labtech@myuni.edu', 'mypi@myuni.edu', 'gradstudentuploader@myuni.edu' ] 
 vol.commit_provenance()
 ```
 
