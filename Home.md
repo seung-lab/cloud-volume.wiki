@@ -5,7 +5,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 ## Basic Topics
 
 - [Storage](https://github.com/seung-lab/cloud-volume/wiki/Storage)
-- [Vec & Bbox](https://github.com/seung-lab/cloud-volume/wiki/Vec-&-Bbox)
+- [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
 
 
