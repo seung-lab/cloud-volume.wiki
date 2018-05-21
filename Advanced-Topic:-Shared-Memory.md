@@ -64,7 +64,7 @@ When CloudVolume is used without any special parameters, it behaves as you might
 
 In parallel operation, CloudVolume paints a numpy array termed the `renderbuffer` by allocating a shared memory array and evenly distributing lists of chunks to download to each process (each of which uses threads to fully utilize its core). When the download is complete and the array is fully painted, CloudVolume makes a copy of the result into ordinary memory, unlinks the underlying file, and closes the mmap file descriptor. So long as the process doesn't die in mid-download (preventing file deletion), the user will be unaware that shared memory was even used.  
 
-However, if memory pressure is tight or alternative means of IPC are desired, you can set `vol.output_to_shared_memory = True` to accept responsibility for cleaning up the allocated segment. In this case, no copy will be made, and the underlying segment will not be automatically unlinked. By default, the name of the segment will be `vol.shared_memory_id`.
+However, alternative means of IPC are desired, you can use `vol.download_to_shared_memory(np.s_[...])` to accept responsibility for cleaning up the allocated segment. In this case, no copy will be made, and the underlying segment will not be automatically unlinked. By default, the name of the segment will be `vol.shared_memory_id`.
 
 ## Parallel Upload 
 
