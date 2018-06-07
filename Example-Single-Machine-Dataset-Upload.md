@@ -43,7 +43,7 @@ direct = 'local/path/to/images'
 
 progress_dir = mkdir('progress/')
 done_files = set([ 0 ] + [ int(z) for z in os.listdir(progress_dir) ])
-all_files = set(range(1, 12208 + 1))
+all_files = set(range(1, 1000 + 1))
 
 to_upload = [ int(z) for z in list(all_files.difference(done_files)) ]
 to_upload.sort()
