@@ -5,11 +5,11 @@ Every skill you learn here will help bring us all closer to the day when you can
 ## Basic Topics
 
 - [Example Single Machine Dataset Upload](https://github.com/seung-lab/cloud-volume/wiki/Example-Single-Machine-Dataset-Upload)
-- [Storage](https://github.com/seung-lab/cloud-volume/wiki/Storage)
-- [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
 
 ## Advanced Topics
 
+- [Storage](https://github.com/seung-lab/cloud-volume/wiki/Storage)
+- [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
 - [Shared Memory](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Shared-Memory)
