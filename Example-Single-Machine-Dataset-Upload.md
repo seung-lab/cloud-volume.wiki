@@ -41,7 +41,7 @@ vol.commit_provenance() # generates gs://bucket/dataset/layer/provenance json fi
 
 direct = 'local/path/to/images'
 
-progress_dir = mkdir('progress/')
+progress_dir = mkdir('progress/') # unlike os.mkdir doesn't crash on prexisting 
 done_files = set([ 0 ] + [ int(z) for z in os.listdir(progress_dir) ])
 all_files = set(range(vol.bounds.minpt.z, vol.bounds.maxpt.z + 1))
 
