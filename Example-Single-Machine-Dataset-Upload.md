@@ -4,6 +4,8 @@ The below listing is derived from a script that uploaded a multi-hundred gigabyt
 2. Progress Printing
 3. Multi-core Upload
 
+The resumable upload feature works by writing the index of uploaded slices to disk by touching filenames in a newly created `./process/` directory. You can easily reset the upload with `rm -r ./progress` or avoid reuploading files by touching e.g. `touch progress/5` which would avoid uploading z=5.
+
 A curious feature of this script is that it uses `ProcessPoolExecutor` as an independent multi-process runner rather than using CloudVolume's `parallel=True` option. This is helpful because it helps parallelize the file reading and decoding step. `ProcessPoolExecutor` is used instead of `multiprocessing.Pool` as the original multiprocessing module hangs when a child process dies.
 
 Please use the below Python3 code as a guide.
