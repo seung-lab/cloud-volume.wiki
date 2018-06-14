@@ -1,4 +1,4 @@
-```
+```python3
 # LISTING 1: How to Use Raw CloudVolume Shared Memory
 from cloudvolume.sharedmemory import ndarray, unlink
 import numpy as np
@@ -37,7 +37,7 @@ Luckily, the CloudVolume [`sharedmemory`](https://github.com/seung-lab/cloud-vol
 
 If a shared memory segment is just a file on RAM or disk, then we can create numpy arrays out of them via `mmap`. The most critical code in the sharedmemory module is just four lines.
 
-```
+```python3
 # LISTING 2: How to mmap a Shared Numpy Array
 import numpy as np
 import posix_ipc
