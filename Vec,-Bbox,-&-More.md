@@ -10,14 +10,14 @@ It is convenient because it includes `x, y, z, w` and `r, g, b, a` as aliases fo
 
 Represents a 3D bounding box via a bottom-left-outside-the-page minimum point (`bbx.minpt`) and a top-right-inside-the-page maximum point (`bbx.maxpt`). `minpt` and `maxpt` are both `Vec` types.
 
-```
+```python3
 from cloudvolume.lib import Bbox
 bbx = Bbox( (0,0,0), (1,1,1) )
 ```
 
 A major advantage to using Bbox is that it serves as an effortless intermediary between Precomputed filenames, python slices.
 
-```
+```python3
 bbx = Bbox.from_slices(np.s_[...])
 bbx = Bbox.from_filename('0-5_6-17_20-30')
 bbx = Bbox.from_list( [ 0, 1, 2, 3, 4, 5, 6 ] )
