@@ -10,8 +10,8 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 ## Access
 
 ```python3
-skel = vol.skeleton.get($SEGID) # numpy array shape is (Nv x 3)
-ptc = vol.skeleton.get_point_cloud($SEGID) # numpy array shape (Ne x 2)
+skel = vol.skeleton.get(SEGID) # numpy array shape is (Nv x 3)
+ptc = vol.skeleton.get_point_cloud(SEGID) # numpy array shape (Ne x 2)
 ```
 
 
