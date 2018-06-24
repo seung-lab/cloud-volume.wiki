@@ -11,5 +11,6 @@ Every skill you learn here will help bring us all closer to the day when you can
 
 - [Storage](https://github.com/seung-lab/cloud-volume/wiki/Storage)
 - [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
+- [Skeletons & Point Clouds](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Skeletons-and-Point-Clouds)
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
 - [Shared Memory](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Shared-Memory)
