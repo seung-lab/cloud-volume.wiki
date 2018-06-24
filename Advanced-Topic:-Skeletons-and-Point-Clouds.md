@@ -1,4 +1,6 @@
-# Neuroglancer Skeleton Format
+# Skeleton Format
+
+Skeletons are visible in the Seung Lab version of Neuroglancer.
 
 Filename: `$CLOUDPATH/skeletons/$SEGID`  
 
@@ -7,8 +9,6 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | uint32            |  uint32            |  Nv x XYZ float32s  |  Ne x 2 uint32 | 
 | 4 bytes          |  4 bytes          | Nv x 12 bytes          |  Ne x 8 bytes  |
 
-## Access
-
 ```python3
 skel = vol.skeleton.get(SEGID) 
 skel.vertices # numpy array shape is (Nv, 3)
@@ -16,6 +16,8 @@ skel.edges # numpy array shape is (Nv, 2)
 ```
 
 # Point Cloud Format
+
+Point clouds are provided as a convenience, they are not currently visible in Neuroglancer.
 
 Filename: `$CLOUDPATH/skeletons/$SEGID.ptc`  
 
