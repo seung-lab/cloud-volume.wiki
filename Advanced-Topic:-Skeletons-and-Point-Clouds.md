@@ -10,9 +10,18 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 ## Access
 
 ```python3
-skel = vol.skeleton.get(SEGID) # numpy array shape is (Nv x 3)
-ptc = vol.skeleton.get_point_cloud(SEGID) # numpy array shape (Ne x 2)
+skel = vol.skeleton.get(SEGID) 
+skel.vertices # numpy array shape is (Nv, 3)
+skel.edges # numpy array shape is (Nv, 2)
 ```
 
+# Point Cloud Format
 
+Filename: `$CLOUDPATH/skeletons/$SEGID.ptc`  
+
+Format is XYZ int32s (that's right, signed int32s).
+
+```python3
+ptc = vol.skeleton.get_point_cloud(SEGID) # numpy array shape (Num points, 3)
+```
 
