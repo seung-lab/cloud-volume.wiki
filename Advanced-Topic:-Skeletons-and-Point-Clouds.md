@@ -9,7 +9,7 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Format        | scalar            | scalar           | x, y, z, ... | v11, v12, ... |  r1, r2, ... |  t1, t2, ...         | 
 | Data Type     | uint32            | uint32           | float32      | uint32        | float32      | uint8                | 
 | Bytes         | 4                 | 4                | Nv x 12      | Ne x 8        | Nv x 4       | Nv                   | 
-| Default Value | 0                 | 0                | N/A          | N/A           | -1           | 0                    | 
+| Default Value | 0                 | 0                | N/A          | N/A           | -1.0f           | 0                    | 
 | Units         | -                 | -                | nm           | -             | nm           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
 
