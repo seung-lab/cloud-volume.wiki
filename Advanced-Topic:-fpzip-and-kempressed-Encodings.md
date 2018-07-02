@@ -52,7 +52,9 @@ As non-FIBSEM connectomics datasets are highly anisotropic (often at ratios betw
 
 "Kempressed" data consist of these two manipulations plus fpzip compression.
 
+### Implementation
 
+The fpzip codec uses the C++ code written by the fpzip authors. We added a Cython interface (`fpzip.pyx`) and a Python extension compilation toolchain to enable its use in CloudVolume. Unfortuantely, C and C++ extensions are not very well supported by the Python ecosystem, so our extension requires installing numpy prior to cloud-volume installation. If you do not have numpy pre-installed, fpzip compilation will be skipped as the numpy header files are required to compile our wrapper.
 
 ### Performance 
 
