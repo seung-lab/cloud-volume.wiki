@@ -13,7 +13,7 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Units         | -                 | -                | nm           | -             | Voxels*           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
 
-* The anisotropy of the dataset means that these "radii" really represent some kind of ellipsoid. We may update this in the future to integrate the correct physical dimensions.
+\* The anisotropy of the dataset means that these "radii" really represent some kind of ellipsoid. We may update this in the future to integrate the correct physical dimensions.
 
 ```python3
 skel = vol.skeleton.get(SEGID) 
