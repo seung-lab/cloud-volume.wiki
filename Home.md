@@ -14,3 +14,4 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
 - [Shared Memory](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Shared-Memory)
+- [fpzip & kempression](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-fpzip-and-kempressed-Encodings)
