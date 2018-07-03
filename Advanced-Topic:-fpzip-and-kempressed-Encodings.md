@@ -4,6 +4,8 @@ In your Neuroglancer info file, set the "encoding" field for a given mip level t
 
 You must run `pip install numpy` prior to installing CloudVolume to enable the fpzip shared library's compilation.
 
+_The fpzip extension requires Python 3._
+
 ### Example `info` File:
 
 ```json
