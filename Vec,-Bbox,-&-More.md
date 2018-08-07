@@ -15,7 +15,7 @@ from cloudvolume.lib import Bbox
 bbx = Bbox( (0,0,0), (1,1,1) )
 ```
 
-A major advantage to using Bbox is that it serves as an effortless intermediary between Precomputed filenames, python slices.
+A major advantage to using Bbox is that it serves as an seamless intermediary between Precomputed filenames, python slices, and bounding boxes.  
 
 ```python3
 bbx = Bbox.from_slices(np.s_[...])
@@ -30,6 +30,8 @@ with open( bbx.to_filename(), 'w') as f:
 You can also... 
    - get the volume: `bbx.size3()`, `bbx.volume()`  
    - get the center: `bbx.center()`
+   - get dtype `bbx.dtype`
+   - set dtype `bbx.astype(np.float32)`
    - test for intersections: 
        - `bbx.contains(pt)` => `bool`
        - `bbx.contains_bbox(bbx2)` => `bool`
