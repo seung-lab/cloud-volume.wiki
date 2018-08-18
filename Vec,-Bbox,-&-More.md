@@ -1,5 +1,20 @@
 Check out `cloudvolume.lib` there's useful goodies in there.
 
+## save_images
+
+While CloudVolume provides a `save_images` method on images returned from its download process, sometimes you want to investigate arbitrary 3D numpy arrays, e.g. for derived data.
+
+```python
+import numpy as np
+from cloudvolume.lib import save_images
+
+arr = np.random.randint(0, 60000, size=(256,256,256), dtype=np.uint32)
+save_images(arr)
+```
+
+The images will by default be saved to `./saved_images/default/default/$boundingbox/`.
+
+
 ## Vec Class
 
 `Vec` is just a 1d numpy ndarray, but you can initialize it like so: `Vec(1,2,3, dtype=np.uint8)`, `Vec(1,2,3,4)`, `Vec(*array)`.  
