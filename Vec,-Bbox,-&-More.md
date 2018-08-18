@@ -65,6 +65,8 @@ Of course, you can also multiply, divide, add, subtract, check for equality etc.
     - `path = mkdir('~/wow/too/cool/')`
 - **touch** create an empty file
     - `path = touch('~/omg/a/file.txt')`
+- **green** color text green in terminal
+    - `print(green("success!"))`
 - **red** color text red in terminal
     - `print(red("horrible error message"))`
 - **yellow** color text yellow in terminal
