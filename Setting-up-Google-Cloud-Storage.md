@@ -22,9 +22,9 @@ Only authorized users can write to your GCS bucket. In order for CloudVolume to 
 2. Click "Create Service Account" (near top)
 3. Name the service account and click "Create".
 4. On the next page, you'll be able to grant it roles. Give it "Storage Object Admin", "Storage Object Creator", 
- and "Storage Object Viewer" and click "Continue".   
-5a. On the next page, grant users you'd like using CloudVolume access to the service account.   
-5b. On the same page, click "Create Key" and select the JSON option and download this private key to your local machine. This key grants access to your bucket! Protect it!   
+ and "Storage Object Viewer" and click "Continue".  
+5. On the next page, grant users you'd like using CloudVolume access to the service account.   
+6. On the same page, click "Create Key" and select the JSON option and download this private key to your local machine. This key grants access to your bucket! Protect it!   
 
 The key looks like this:
 
@@ -45,7 +45,20 @@ The key looks like this:
 
 ## 4. Grant Service Account Permissions
 
+1. (Go to the page)[https://console.cloud.google.com/storage/browser] that displays the buckets in your account.  
+2. On the far right hand side is an icon displaying three vertical dots meaning options. Click it and select "Change Bucket Permissions".  
+3. Under the "Add members" section, type in the name of the service account you created in section 3.  
+4. Under "Select a role", go to "Storage Legacy" and add "Storage Legacy Object Owner" and "Storage Legacy Object Reader"
+
 ## 5. Configure CloudVolume with Secrets
+
+You'll need the service account secret you downloaded in section 3.
+
+1. Open your terminal and `cd` to your home directory.  
+2. Create the CloudVolume secrets directory: `mkdir -p ~/.cloudvolume/secrets/`  
+3. `mv $NAME_OF_SERVICE_ACCOUNT_SECRET ~/.cloudvolume/secrets/google-secret.json`  
+
+`google-secret.json` will be the default secret used when accessing all GCS buckets. If you are collaborating with another laboratory on a particular bucket, you can name it `$BUCKETNAME-google-secret.json` and that service account secret will be used for that bucket only.
 
 # Configuring the Bucket for Neuroglancer
 
