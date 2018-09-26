@@ -16,7 +16,32 @@ Follow [the instructions here](https://cloud.google.com/storage/docs/quickstart-
 
 ## 3. Create Service Account Keys
 
+Only authorized users can write to your GCS bucket. In order for CloudVolume to read from or write to your bucket, you'll need to create a Service Account. There are many different authorization schemes in use in the world, but the Service Account is a simple one. You create a programatic user with a secret token that can be revoked. You give the token to CloudVolume, and it will act as that special user. 
 
+1. Go to (this page)[https://console.cloud.google.com/iam-admin/serviceaccounts] (you may have to select your project on the top-left to see anything).  
+2. Click "Create Service Account" (near top)
+3. Name the service account and click "Create".
+4. On the next page, you'll be able to grant it roles. Give it "Storage Object Admin", "Storage Object Creator", 
+ and "Storage Object Viewer" and click "Continue".
+5a. On the next page, grant users you'd like using CloudVolume access to the service account.
+5b. On the same page, click "Create Key" and select the JSON option and download this private key to your local machine. This key grants access to your bucket! Protect it!
+
+The key looks like this:
+
+```json
+{
+  "type": "service_account",
+  "project_id": "$PROJECT_ID",
+  "private_key_id": "$DIGITS",
+  "private_key": "-----BEGIN PRIVATE KEY-----\n$LOTSOFRANDOMCHARACTERS----END PRIVATE KEY-----\n",
+  "client_email": "$SERVICEACCOUNTNAME@$PROJECTNAME.iam.gserviceaccount.com",
+  "client_id": "$DIGITS",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/$SERVICEACCOUNTNAME%$PROJECTNAME.iam.gserviceaccount.com"
+}
+```
 
 ## 4. Grant Service Account Permissions
 
