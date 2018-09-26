@@ -22,9 +22,9 @@ Only authorized users can write to your GCS bucket. In order for CloudVolume to 
 2. Click "Create Service Account" (near top)
 3. Name the service account and click "Create".
 4. On the next page, you'll be able to grant it roles. Give it "Storage Object Admin", "Storage Object Creator", 
- and "Storage Object Viewer" and click "Continue".
-5a. On the next page, grant users you'd like using CloudVolume access to the service account.
-5b. On the same page, click "Create Key" and select the JSON option and download this private key to your local machine. This key grants access to your bucket! Protect it!
+ and "Storage Object Viewer" and click "Continue".   
+5a. On the next page, grant users you'd like using CloudVolume access to the service account.   
+5b. On the same page, click "Create Key" and select the JSON option and download this private key to your local machine. This key grants access to your bucket! Protect it!   
 
 The key looks like this:
 
