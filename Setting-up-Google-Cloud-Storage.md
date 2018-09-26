@@ -12,7 +12,11 @@ Once you've decide to move forward, [follow the steps here](https://cloud.google
 
 ## 2. Create a GCS Bucket
 
+Follow (the instructions here)[https://cloud.google.com/storage/docs/quickstart-console]. Bucket names are globally (as in worldwide on Earth) unique, so you'll probably want to pick something like "$MYLAB" or "$MYDATASET".
+
 ## 3. Create Service Account Keys
+
+
 
 ## 4. Grant Service Account Permissions
 
