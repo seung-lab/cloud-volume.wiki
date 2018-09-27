@@ -81,6 +81,23 @@ Neuroglancer is a web app, which means it is bound to browser security restricti
 
 However, we have no such problems here, we want Neuroglancer to read from our buckets located on another domain. 
 
+### Create cors.json
+
+On your desktop, create a file named `cors.json`.
+
+```json
+[
+    {
+      "origin": ["*"],
+      "responseHeader": ["Content-Type"],
+      "method": ["GET", "HEAD", "DELETE"],
+      "maxAgeSeconds": 3600
+    }
+]
+```
+
+Then run the following command in your terminal:
+
 ```bash
-gsutil cors set cors.json gs://$BUCKETNAME
+gsutil cors set ~/Desktop/cors.json gs://$BUCKETNAME
 ```
