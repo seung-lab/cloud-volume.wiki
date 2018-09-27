@@ -83,14 +83,14 @@ However, we have no such problems here, we want Neuroglancer to read from our bu
 
 ### Create cors.json
 
-On your desktop, create a file named `cors.json`.
+On your desktop, create a file named `cors.json` with the following contents. It means that any website can pull public data from your bucket and display it. Notably, non-public data won't be able to be pulled. If this setting isn't set, Neuroglancer won't be able to display your data, but programs like `curl` would be able to as they are not subject to the "same origin policy".
 
 ```json
 [
     {
       "origin": ["*"],
       "responseHeader": ["Content-Type"],
-      "method": ["GET", "HEAD", "DELETE"],
+      "method": ["GET", "HEAD"],
       "maxAgeSeconds": 3600
     }
 ]
