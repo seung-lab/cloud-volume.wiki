@@ -10,10 +10,8 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Data Type     | uint32            | uint32           | float32      | uint32        | float32      | uint8                | 
 | Bytes         | 4                 | 4                | Nv x 12      | Ne x 8        | Nv x 4       | Nv                   | 
 | Default Value | 0                 | 0                | N/A          | N/A           | -1.0f           | 0                    | 
-| Units         | -                 | -                | nm           | -             | Voxels*           | -                    | 
+| Units         | -                 | -                | nm           | -             | nm           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
-
-\* The anisotropy of the dataset means that these "radii" really represent some kind of ellipsoid. We may update this in the future to integrate the correct physical dimensions.
 
 ```python3
 skel = vol.skeleton.get(SEGID) 
