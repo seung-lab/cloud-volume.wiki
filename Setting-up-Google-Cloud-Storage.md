@@ -1,5 +1,7 @@
 Google Cloud Storage (GCS) is a popular object storage backend that is supported by CloudVolume. Follow these step by step directions to get started with using CloudVolume and Neuroglancer with GCS. The following instructions assume a unix or linux based operating system.  
 
+CloudVolume also supports AWS S3, the BOSS, and your local file system. Instructions for these systems are not covered in this article.   
+
 # Setting up a CloudVolume Bucket
 
 In order to use CloudVolume with GCS, you'll need to create a bucket, a namespace within Google's system that holds your files. Then you'll make a service account with read/write permissions to the bucket in order to access it programatically with CloudVolume. You can also access the bucket using the [`gsutil` tool](https://cloud.google.com/storage/docs/gsutil) using your command line and through the web interface.
