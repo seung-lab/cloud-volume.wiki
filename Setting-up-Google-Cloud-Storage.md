@@ -18,7 +18,7 @@ Follow [the instructions here](https://cloud.google.com/storage/docs/quickstart-
 
 Only authorized users can write to your GCS bucket. In order for CloudVolume to read from or write to your bucket, you'll need to create a Service Account. There are many different authorization schemes in use in the world, but the Service Account is a simple one. You create a programatic user with a secret token that can be revoked. You give the token to CloudVolume, and it will act as that special user. 
 
-1. Go to (this page)[https://console.cloud.google.com/iam-admin/serviceaccounts] (you may have to select your project on the top-left to see anything).  
+1. Go to [this page](https://console.cloud.google.com/iam-admin/serviceaccounts) (you may have to select your project on the top-left to see anything).  
 2. Click "Create Service Account" (near top)
 3. Name the service account and click "Create".
 4. On the next page, you'll be able to grant it roles. Give it "Storage Object Admin", "Storage Object Creator", 
