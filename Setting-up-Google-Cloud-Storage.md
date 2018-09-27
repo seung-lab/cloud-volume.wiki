@@ -64,8 +64,23 @@ You'll need the service account secret you downloaded in section 3.
 
 Most people using CloudVolume do so in part because it is compatible with [Neuroglancer](https://github.com/google/neuroglancer), a browser based 3D image visualization app. 
 
-## 1. Download `gsutil`
+## 1. Install `gsutil`
 
-## 2. Set Bucket to Public Read
+`gsutil` is a helpful command line tool that lets you interact with your bucket. You can use it to list, copy, and otherwise manipulate your files. You'll need it to set your CORS headers on your bucket.
 
-## 3. Set CORS Headers 
+You'll be able to do so with commands like:
+
+```
+gsutil -m ls gs://bucketname # -m means use multiple threads and processes
+gsutil cp file.json gs://bucketname/
+```
+
+## 2. Set CORS Headers 
+
+Neuroglancer is a web app, which means it is bound to browser security restrictions. One of these restrictions is called the "same origin policy", which causes browsers to deny requests for resources external to a domain unless that domain includes a special header "Access-Control-Allow-Origin: *" (the * means all other domains). This policy is intended to guard against cookie theft e.g. using hidden iframes.
+
+However, we have no such problems here, we want Neuroglancer to read from our buckets located on another domain. 
+
+```bash
+gsutil cors set cors.json gs://$BUCKETNAME
+```
