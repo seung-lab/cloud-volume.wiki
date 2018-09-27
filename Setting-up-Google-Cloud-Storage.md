@@ -45,7 +45,7 @@ The key looks like this:
 
 ## 4. Grant Service Account Permissions
 
-1. (Go to the page)[https://console.cloud.google.com/storage/browser] that displays the buckets in your account.  
+1. [Go to the page](https://console.cloud.google.com/storage/browser) that displays the buckets in your account.  
 2. On the far right hand side is an icon displaying three vertical dots meaning options. Click it and select "Change Bucket Permissions".  
 3. Under the "Add members" section, type in the name of the service account you created in section 3.  
 4. Under "Select a role", go to "Storage Legacy" and add "Storage Legacy Object Owner" and "Storage Legacy Object Reader"
@@ -61,6 +61,8 @@ You'll need the service account secret you downloaded in section 3.
 `google-secret.json` will be the default secret used when accessing all GCS buckets. If you are collaborating with another laboratory on a particular bucket, you can name it `$BUCKETNAME-google-secret.json` and that service account secret will be used for that bucket only.
 
 # Configuring the Bucket for Neuroglancer
+
+Most people using CloudVolume do so in part because it is compatible with [Neuroglancer](https://github.com/google/neuroglancer), a browser based 3D image visualization app. 
 
 ## 1. Download `gsutil`
 
