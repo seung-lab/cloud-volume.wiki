@@ -21,15 +21,3 @@ skel.radii # numpy array shape is (Nv, 1)
 skel.vertex_types # numpy array shape is (Nv, 1)
 ```
 
-# Point Cloud Format
-
-Point clouds are provided as a convenience, they are not currently visible in Neuroglancer.
-
-Filename: `$CLOUDPATH/skeletons/$SEGID.ptc`  
-
-Format is XYZ int32s (that's right, signed int32s).
-
-```python3
-ptc = vol.skeleton.get_point_cloud(SEGID) # numpy array shape (Num points, 3)
-```
-
