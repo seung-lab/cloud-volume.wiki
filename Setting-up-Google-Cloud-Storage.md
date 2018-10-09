@@ -68,7 +68,9 @@ Most people using CloudVolume do so in part because it is compatible with [Neuro
 
 ## 1. Install `gsutil`
 
-`gsutil` is a helpful command line tool that lets you interact with your bucket. You can use it to list, copy, and otherwise manipulate your files. You'll need it to set your CORS headers on your bucket.
+`gsutil` is a helpful command line tool that lets you interact with your bucket. You can use it to list, copy, and otherwise manipulate your files. You'll need it to set your CORS headers on your bucket.  
+
+Follow the [installation instructions here](https://cloud.google.com/storage/docs/gsutil_install).
 
 You'll be able to do so with commands like:
 
