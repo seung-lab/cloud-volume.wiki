@@ -106,4 +106,6 @@ gsutil cors set ~/Desktop/cors.json gs://$BUCKETNAME
 
 # Ingesting Data   
 
-Now you're ready to ingest some data! The CloudVolume library this tutorial is attached to can do that for you. It accepts numpy arrays and uploads them to the cloud. Follow the [README.md](https://github.com/seung-lab/cloud-volume/blob/master/README.md) on the front page to learn how to do this.
+Now you're ready to ingest some data! The CloudVolume library this tutorial is attached to can do that for you. It accepts numpy arrays and uploads them to the cloud. Follow the [README.md](https://github.com/seung-lab/cloud-volume/blob/master/README.md) on the front page to learn how to do this.  
+
+We also have a [sample upload script](https://github.com/seung-lab/cloud-volume/wiki/Example-Single-Machine-Dataset-Upload) you can riff off of on this wiki.
