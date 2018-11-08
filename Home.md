@@ -7,6 +7,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Setting up Google Cloud Storage](https://github.com/seung-lab/cloud-volume/wiki/Setting-up-Google-Cloud-Storage)
 - [Example Single Machine Dataset Upload](https://github.com/seung-lab/cloud-volume/wiki/Example-Single-Machine-Dataset-Upload)
 - [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
+- [μViewer](https://github.com/seung-lab/cloud-volume/wiki/%CE%BCViewer)
 
 ## Advanced Topics
 
