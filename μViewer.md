@@ -1,5 +1,3 @@
-# μViewer
-
 ```python3
 from cloudvolume import CloudVolume, view, hyperview
 
