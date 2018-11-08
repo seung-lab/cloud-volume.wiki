@@ -42,5 +42,26 @@ CloudVolume includes a built-in dependency free viewer for 3D volumetric dataset
 | Clear Selected Segmentation | X                           |
 | Change Segmentation Opacity | +, -                        |
 
+## Image View
 
+![Grayscale view](https://user-images.githubusercontent.com/2517065/48228909-94629400-e374-11e8-8e8d-d427b6f69e68.png)
+
+## Segmentation View
+
+![Segmentation View](https://user-images.githubusercontent.com/2517065/48228918-9a587500-e374-11e8-902c-7ce871151618.png)
+
+## Composite View (Hyperview)
+
+![Composite View (Hyperview)](https://user-images.githubusercontent.com/2517065/48228911-962c5780-e374-11e8-8806-ae4c71792cbc.png)
+
+## How does it work?
+
+The microviewer server uses the standard Python http.server (formerly the SimpleHTTPServer) and thus requires no dependencies.  
+
+The client is in Javascript and is based on the open source custom 2D canvas renderer written for eyewire.org called [DataCube](https://github.com/seung-lab/data-cube-x). DataCube has an extremely simple, but fast design based on rendering volumetric images as 1D typed arrays. The small footprint makes it simple to include in many different contexts, and the code supports fetching the image in different orientations from the source array, making various transformations simple to implement (though care is required to make them fast).
+
+Consider using DataCube in your own project: https://github.com/seung-lab/data-cube-x 
+
+--  
+Made with <3.
 
