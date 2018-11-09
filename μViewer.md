@@ -3,8 +3,8 @@ from cloudvolume import CloudVolume, view, hyperview
 
 channel_vol = CloudVolume(...)
 seg_vol = CloudVolume(...)
-img = vol[...]
-seg = vol[...]
+img = channel_vol[...]
+seg = seg_vol[...]
 
 img.view() # works on VolumeCutouts
 seg.view()
