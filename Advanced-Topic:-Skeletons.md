@@ -1,3 +1,17 @@
+# Example
+```python3
+skel = vol.skeleton.get(SEGID) 
+vol.skeleton.upload(segid, vertices, edges, radii=None, vertex_types=None) # upload one
+vol.skeleton.upload_multiple([ array of PrecomputedSkeletons ])
+
+# Accessing Attributes
+skel.id # segment ID
+skel.vertices # numpy array shape is (Nv, 3)
+skel.edges # numpy array shape is (Nv, 2)
+skel.radii # numpy array shape is (Nv, 1)
+skel.vertex_types # numpy array shape is (Nv, 1)
+```
+
 # Skeleton Format
 
 Skeletons are visible in the Seung Lab version of Neuroglancer. We use a binary format to represent the skeleton tree. Neuroglancer understands vertices and edges, and doesn't crash if more data are provided. We take advantage of this to provide the extended attributes Radii and [SWC](http://research.mssm.edu/cnic/swc.html) Vertex Type.
@@ -13,11 +27,27 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Units         | -                 | -                | nm           | -             | nm           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
 
+# PrecomputedSkeleton Methods
+
 ```python3
-skel = vol.skeleton.get(SEGID) 
+skel = PrecomputedSkeleton(VERTICES, EDGES, RADII, VERTEX_TYPES, SEGID)
+
+skel.id # segment ID
 skel.vertices # numpy array shape is (Nv, 3)
 skel.edges # numpy array shape is (Nv, 2)
 skel.radii # numpy array shape is (Nv, 1)
 skel.vertex_types # numpy array shape is (Nv, 1)
+
+skel = skel.crop(slices or bbox)
+skel = skel.consolidate() # eliminate duplicate vertices and edges
+skel = skel.clone() # create copy
+skel_str = skel.to_swc() # convert to SWC file in string representation
+
+skel.cable_length() # sum of all edge lengths
+skel = skel.downsample(2, preserve_endpoints=True) # reduce size of skeleton by factor of 2 while ensuring the endpoints aren't stripped
+
+skel1 == skel2 # check if contents of internal arrays match
+PrecomputedSkeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
 ```
 
+The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
