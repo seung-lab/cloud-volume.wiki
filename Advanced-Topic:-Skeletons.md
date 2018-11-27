@@ -38,8 +38,14 @@ skel.edges # numpy array shape is (Nv, 2)
 skel.radii # numpy array shape is (Nv, 1)
 skel.vertex_types # numpy array shape is (Nv, 1)
 
-skel = skel.crop(slices or bbox)
+skel.empty() # boolean
+
+bytes = skel.encode() # encode to Precomputed format (bytes)
+skel = PrecomputedSkeleton.decode(bytes) # decode from PrecomputedFormat
+
+skel = skel.crop(slices or bbox) # eliminate vertices and edges outside bbox
 skel = skel.consolidate() # eliminate duplicate vertices and edges
+skel3 = skel.merge(skel2) # merge two skeletons into one
 skel = skel.clone() # create copy
 skel_str = skel.to_swc() # convert to SWC file in string representation
 
