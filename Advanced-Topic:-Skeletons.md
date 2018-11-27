@@ -47,6 +47,7 @@ skel = skel.crop(slices or bbox) # eliminate vertices and edges outside bbox
 skel = skel.consolidate() # eliminate duplicate vertices and edges
 skel3 = skel.merge(skel2) # merge two skeletons into one
 skel = skel.clone() # create copy
+skel = PrecomputedSkeleton.from_swc(swcstr) # decode an SWC file
 skel_str = skel.to_swc() # convert to SWC file in string representation
 
 skel.cable_length() # sum of all edge lengths
