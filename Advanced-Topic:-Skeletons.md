@@ -27,7 +27,7 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Units         | -                 | -                | nm           | -             | nm           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
 
-# PrecomputedSkeleton Methods
+# PrecomputedSkeleton Examples
 
 ```python3
 skel = PrecomputedSkeleton(VERTICES, EDGES, RADII, VERTEX_TYPES, SEGID)
