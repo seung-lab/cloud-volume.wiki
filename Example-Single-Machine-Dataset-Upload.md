@@ -24,8 +24,8 @@ info = CloudVolume.create_new_info(
 	num_channels = 1,
 	layer_type = 'image', # 'image' or 'segmentation'
 	data_type = 'uint16', # can pick any popular uint
-	encoding = 'raw', # other option: 'jpeg' but it's lossy
-	resolution = [ 16000, 16000, 25000 ], # X,Y,Z values in nanometers
+	encoding = 'raw', # other options: 'jpeg', 'compressed_segmentation' (req. uint32 or uint64)
+	resolution = [ 4, 4, 4 ], # X,Y,Z values in nanometers
 	voxel_offset = [ 0, 0, 1 ], # values X,Y,Z values in voxels
 	chunk_size = [ 1024, 1024, 1 ], # rechunk of image X,Y,Z in voxels
 	volume_size = [ 8368, 2258, 12208 ], # X,Y,Z size in voxels
@@ -42,7 +42,7 @@ vol.commit_provenance() # generates gs://bucket/dataset/layer/provenance json fi
 direct = 'local/path/to/images'
 
 progress_dir = mkdir('progress/') # unlike os.mkdir doesn't crash on prexisting 
-done_files = set([ 0 ] + [ int(z) for z in os.listdir(progress_dir) ])
+done_files = set([ int(z) for z in os.listdir(progress_dir) ])
 all_files = set(range(vol.bounds.minpt.z, vol.bounds.maxpt.z + 1))
 
 to_upload = [ int(z) for z in list(all_files.difference(done_files)) ]
