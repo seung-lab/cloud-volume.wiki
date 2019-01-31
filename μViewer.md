@@ -9,7 +9,7 @@ seg = seg_vol[...]
 img.view() # works on VolumeCutouts
 seg.view()
 view(img) # alternative for arbitrary numpy arrays
-view(seg) 
+view(seg, segmentation=True) 
 hyperview(img, seg) # img and seg shape must match
 
 >>> Viewer server listening to http://localhost:8080
