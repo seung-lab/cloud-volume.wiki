@@ -7,7 +7,7 @@ img = channel_vol[...]
 seg = seg_vol[...]
 
 img.view() # works on VolumeCutouts
-seg.view()
+seg.view() # segmentation type derived from info file
 view(img) # alternative for arbitrary numpy arrays
 view(seg, segmentation=True) 
 hyperview(img, seg) # img and seg shape must match
