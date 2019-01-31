@@ -30,7 +30,7 @@ CloudVolume includes a built-in dependency free viewer for 3D volumetric dataset
 - Hover highlight of segmentation and dynamic recoloring
 - Neuroglancer keyboard controls
 - Mapping of image pixels to neuroglancer coordinates
-- Up to 2GB individual volumes (two volumes can add to more than this limit).
+- Up to 2GB individual volumes (two volumes can exceed this limit in aggregate).
 
 ## Controls
 
