@@ -25,6 +25,7 @@ CloudVolume includes a built-in dependency free viewer for 3D volumetric dataset
 - Image and Segmentation
 - X, Y, Z axial reslicing
 - bool, uint8, uint16, uint32, float32, and float64 data types (NaN, -Inf display as black, +Inf white)
+- Limited support for 64-bit integer data (converted to float64)
 - Single image viewer and "hyperview" which combines an EM image and a segmentation overlay.  
 - Hover highlight of segmentation and dynamic recoloring
 - Neuroglancer keyboard controls
