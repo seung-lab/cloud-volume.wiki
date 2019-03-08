@@ -103,6 +103,10 @@ Then run the following command in your terminal:
 ```bash
 gsutil cors set ~/Desktop/cors.json gs://$BUCKETNAME
 ```
+To visualize it using neuroglancer, you need to make it public:
+```bash
+gsutil iam ch allUsers:objectViewer gs://your-bucket
+```
 
 # Ingesting Data   
 
