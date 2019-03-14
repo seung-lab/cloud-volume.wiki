@@ -1,3 +1,24 @@
+# Public Bucket Policy
+
+Fill in $BUCKETNAME below.
+
+```json
+{
+    "Version": "2008-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowPublicRead",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "*"
+            },
+            "Action": "s3:GetObject",
+            "Resource": "arn:aws:s3:::$BUCKETNAME/*"
+        }
+    ]
+}
+```
+
 # CORS
 
 `cors-s3.json`
