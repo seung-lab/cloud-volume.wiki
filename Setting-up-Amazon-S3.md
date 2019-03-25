@@ -47,7 +47,7 @@ aws s3api put-bucket-cors --bucket $BUCKET --cors-configuration file://$HOME/Des
 
 ## Using boto3
 
-```
+```python
 import boto3
 
 client = boto3.client( 
