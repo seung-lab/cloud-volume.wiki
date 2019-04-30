@@ -57,7 +57,7 @@ client = boto3.client(
   endpoint_url='https://subdomain.domain.tld/', # if using an s3 emulation service
 )
 
-client.get_bucket_cors('BUCKET_NAME')
+client.get_bucket_cors(Bucket='BUCKET_NAME')
 
 client.put_bucket_cors(Bucket='BUCKET_NAME',     
   CORSConfiguration={ 
