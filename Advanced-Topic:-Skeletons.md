@@ -52,6 +52,7 @@ skel_str = skel.to_swc() # convert to SWC file in string representation
 
 skel.cable_length() # sum of all edge lengths
 skel = skel.downsample(2) # reduce size of skeleton by factor of 2, preserves branch and end points
+skels = skel.components() # return a list of all the connected components in this skeleton
 
 skel1 == skel2 # check if contents of internal arrays match
 PrecomputedSkeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
