@@ -62,7 +62,7 @@ The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
 
 # Creating Skeletons
 
-There are many ways to create skeletons, but there are a few libraries in particular that are  being developed by our lab members and are designed for large scale operation:  
+There are many ways to create skeletons, but there are a few libraries in particular that are being developed by our lab members and collaborators that are designed for large scale operation:  
 
 - [Kimimaro](https://github.com/seung-lab/kimimaro) (Python) - for large densely labeled image volumes using a TEASAR variant and designed for this format
 - [MeshParty](https://github.com/sdorkenw/MeshParty/blob/master/meshparty/skeletonize.py) (Python) - "Mesh TEASAR"
