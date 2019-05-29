@@ -1,8 +1,8 @@
 # Example
 ```python3
 skel = vol.skeleton.get(SEGID) 
-vol.skeleton.upload(segid, vertices, edges, radii=None, vertex_types=None) # upload one
-vol.skeleton.upload_multiple([ array of PrecomputedSkeletons ])
+vol.skeleton.upload(PrecomputedSkeleton or [ array of PrecomputedSkeletons ]) 
+vol.skeleton.upload_raw(segid, vertices, edges, radii=None, vertex_types=None)
 
 # Accessing Attributes
 skel.id # segment ID
