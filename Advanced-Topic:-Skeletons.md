@@ -64,10 +64,11 @@ The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
 
 There are many ways to create skeletons, but there are a few libraries in particular that are  being developed by our lab members and are designed for large scale operation:  
 
-- [Kimimaro](https://github.com/seung-lab/kimimaro) (Python) - for large densely labeled image volumes using a TEASAR variant
+- [Kimimaro](https://github.com/seung-lab/kimimaro) (Python) - for large densely labeled image volumes using a TEASAR variant and designed for this format
 - [MeshParty](https://github.com/sdorkenw/MeshParty/blob/master/meshparty/skeleton.py) (Python) - "Mesh TEASAR"
 - [RealNeuralNetworks.jl](https://github.com/seung-lab/RealNeuralNetworks.jl) (Julia) - sparse skeletonization of large volumes of dense labels using a TEASAR variant  
 - [skeletonize.m](https://github.com/seung-lab/e2198-gc-analysis/blob/master/skeletonization/skeletonize.m) (MATLAB) - sparse skeletonization of dense labels
+- [skeletonization](https://github.com/seung-lab/skeletonization) (Python) - sparse skeletonization of large volumes using a TEASAR variant
 
 There are also other libraries (usually) by other members of the connectomics community. However, please direct your queries to their authors.
 
