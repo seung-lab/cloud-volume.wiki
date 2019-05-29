@@ -1,7 +1,9 @@
 # Example
 ```python3
 skel = vol.skeleton.get(SEGID) 
-vol.skeleton.upload(PrecomputedSkeleton or [ array of PrecomputedSkeletons ]) 
+skels = vol.skeleton.get([ SEGID, SEGID, ... ]) # threaded download 
+vol.skeleton.upload(skel) 
+vol.skeleton.upload([ skel1, skel2, ... ]) # threaded upload
 vol.skeleton.upload_raw(segid, vertices, edges, radii=None, vertex_types=None)
 
 # Accessing Attributes
