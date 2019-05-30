@@ -86,7 +86,7 @@ If you are using parallel > 1, you are using shared memory. By default Docker co
 docker run --shm-size="4g" ....
 ```
 
-In your Kubernetes deployment.yml, you should add the following clauses to enable shared memory:
+In your Kubernetes deployment.yml, you should add the following clauses to enable shared memory. If you do not do so, you may see a "Bus Error" when memory allocation fails.
 
 ```yml
       containers:
