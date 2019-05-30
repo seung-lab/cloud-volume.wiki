@@ -78,13 +78,29 @@ While the `cloudvolume.sharedmemory` module defaults to file backed shared memor
 
 To toggle emulation globally, set `cloudvolume.sharedmemory.EMULATE_SHM = True`. Alternatively, for boutique use cases, you can directly use `cloudvolume.sharedmemory.ndarray_fs` (for file emulation) or `cloudvolume.sharedmemory.ndarray_shm` (for real shared memory). The standard `ndarray` function just decides which of those to use.
 
-## Docker Containers
+## Docker Containers and Kubernetes
 
 If you are using parallel > 1, you are using shared memory. By default Docker containers allocate 64 MB of shared memory. This is typically insufficient for most connectomics applications. Pick an appropriate size for the images you are manipulating. For instance, a 1024x1024x128 8 bit image is 128MB, but float32 xyz affinites would be 1.5GB per copy. 
 
-```
+```bash
 docker run --shm-size="4g" ....
 ```
+
+In your Kubernetes deployment.yml, you should add the following clauses to enable shared memory:
+
+```yml
+      containers:
+          ...
+          volumeMounts:
+          - mountPath: /dev/shm
+            name: dshm
+            readOnly: false
+      volumes:
+      - name: dshm
+        emptyDir:
+          medium: Memory
+```
+
 &mdash;
 
 *Sharing is caring.*
