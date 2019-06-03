@@ -21,6 +21,7 @@ This is the typical way to do it, however it will incur 2x memory overhead.
 img = vol[...]
 img = np.ascontiguousarray(img)
 ```
+You can also do `np.transpose` without `np.ascontiguousarray` to avoid the memory overhead.
 
 ### Using `fastremap`  
 
