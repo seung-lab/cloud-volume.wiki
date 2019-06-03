@@ -13,7 +13,7 @@ Initially, we translated downloaded images into C order in order to be compatibl
 
 Therefore, rather than forcing all users to pay the cost of transforming Fortran order data into C order data, I decided to defer the C vs. Fortran decision to the end user, a person that has better information about what tradeoffs are acceptable for their application. Here's how to switch to C order if you need it:  
 
-### Using Numpy's Function  
+### Using Numpy
 
 This is the typical way to do it, however it will incur 2x memory overhead.
 
