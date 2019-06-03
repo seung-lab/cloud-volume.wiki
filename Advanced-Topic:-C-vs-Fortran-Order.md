@@ -19,7 +19,7 @@ img = np.ascontiguousarray(img)
 
 ### Using `fastremap`  
 
-We were getting three channel float32 C order data from a GPU and needed to transform it to Fortran order for upload. The 2x memory pressure incurred would kill the process in some configurations. Therefore, I added an in-place transposition function to the Cython library `fastremap`. 
+We were getting three channel float32 C order data from a GPU and needed to transform it to Fortran order for upload. The 2x memory pressure incurred would kill the process in some configurations. Therefore, I added an in-place transposition function to the Cython library [`fastremap`](https://github.com/seung-lab/fastremap#the-problem-of-in-place-transposition). 
 
 ```bash
 $ pip install fastremap
