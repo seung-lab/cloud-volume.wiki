@@ -1,7 +1,12 @@
 The [Precomputed standard specifies](https://github.com/google/neuroglancer/tree/master/src/neuroglancer/datasource/precomputed#raw-chunk-encoding) that "raw" encoded chunks be stored in Fortran (column-major) order. 
 
 ```text
-"The subvolume data for the chunk is stored directly in little-endian binary format in [x, y, z, channel] Fortran order (i.e. consecutive x values are contiguous) without any header."
+"The subvolume data for the chunk is stored directly in 
+little-endian binary format in [x, y, z, channel] Fortran 
+order (i.e. consecutive x values are contiguous) without 
+any header."
+
+- Precomputed Specification, June 2, 2019
 ```
 
 Initially, we translated downloaded images into C order in order to be compatible with most people's expectations. However, this translation both takes time and sometimes memory to perform and Numpy makes most operations in Python transparent to the underlying representation. Usually the difference becomes important only with certain C extensions, the users of which are hopefully knowledgable about these issues.    
