@@ -16,5 +16,6 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
 - [Shared Memory](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Shared-Memory)
+- [C vs. Fortran Order](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-C-vs-Fortran-Order)
 - [fpzip & kempression](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-fpzip-and-kempressed-Encodings)
 - [Skeletons](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Skeletons)
