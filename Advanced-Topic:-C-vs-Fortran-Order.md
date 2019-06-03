@@ -21,7 +21,7 @@ This is the typical way to do it, however it will incur 2x memory overhead.
 img = vol[...]
 img = np.ascontiguousarray(img)
 ```
-You can also do `np.transpose` without `np.ascontiguousarray` to avoid the memory overhead.
+You can also do `np.transpose` without `np.ascontiguousarray` to avoid the memory overhead, however it will ordinarily only change the internal striding, not the physical memory layout. Usually this is okay, but sometimes e.g. C extensions expect a particular memory layout.
 
 ### Using `fastremap`  
 
