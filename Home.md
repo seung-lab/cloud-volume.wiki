@@ -14,7 +14,7 @@ from cloudvolume import CloudVolume, view
 cv = CloudVolume(
    'https://storage.googleapis.com/neuroglancer-public-data/kasthuri2011/image_color_corrected', 
     progress=True, # shows progress bar
-    cache=True, # cache to disk to spare our friends costs
+    cache=True, # cache to disk to avoid repeated downloads
     # parallel=True, # uncomment to try parallel download!
 )
 
