@@ -6,7 +6,7 @@ Kasthuri, Narayanan, et al. "Saturated reconstruction of a volume of neocortex."
 
 ## Downloading EM Images
 
-Neuroglancer datasets are often accessed as `gs://bucket/dataset/layer`. The `gs://` means it's on Google Cloud Storage, but `s3://` and other protocols are possible as well. For datasets hosted on Google Cloud Storage, if you replace the `gs://` protocol with `https://storage.googleapis.com`, you'll be able to read them without an authentication token.  
+Neuroglancer datasets are often accessed as `precomputed://protocol://bucket/dataset/layer`. To initialize a CloudVolume instance, we can omit the `precomputed://` part. In this example, we'll use the `gs://` protocol, which means it's on Google Cloud Storage, but `s3://` and other protocols are possible as well. For datasets hosted on Google Cloud Storage, if you replace the `gs://` protocol with `https://storage.googleapis.com`, you'll be able to read them without an authentication token.  
 
 In this example, we download a 512x512x64 voxel patch of electron microscope images from the Kasthrui et al dataset at the highest resolution.
 
