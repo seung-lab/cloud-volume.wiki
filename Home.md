@@ -20,6 +20,8 @@ cv = CloudVolume(
 
 img = cv.download_point( (5188, 9096, 1198), mip=0, size=(512, 512, 64) )
 view(img) # open your browser to https://localhost:8080 to view
+
+# cv.cache.flush() # cleanup when you're done experimenting
 ```
 
 ## Basic Topics
