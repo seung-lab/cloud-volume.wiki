@@ -61,7 +61,7 @@ view(img, segmentation=True)
 
 # Get as mesh object
 mesh = cv.mesh.get(13)
-# Save to disk at ./13.obj which can be visualized in MeshLab
+# Save to disk at ./13.obj which can be visualized in MeshLab or Blender
 cv.mesh.save(13, file_format='obj')
 
 # cv.cache.flush()
