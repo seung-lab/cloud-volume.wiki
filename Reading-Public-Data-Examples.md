@@ -37,7 +37,7 @@ view(img)
 # cv.cache.flush() 
 ```
 
-## Downloading Segmentation  
+## Downloading Segmentation  &amp; Meshes
 
 Working with segmentation is very similar, but you may also have access to meshes and skeletons. This dataset only has meshes, so we won't demonstrate skeletons in this example. In the previous example, we were reading from the `image_color_corrected` layer, but in this one we'll read from the `ground_truth` layer.
 
@@ -58,6 +58,11 @@ img = cv.download_point( (5188, 9096, 1198), mip=0, size=(512, 512, 64) )
 # as a raw image, which might be very dark if the label
 # values are small.
 view(img, segmentation=True)
+
+# Get as mesh object
+mesh = cv.mesh.get(13)
+# Save to disk at ./13.obj which can be visualized in MeshLab
+cv.mesh.save(13, file_format='obj')
 
 # cv.cache.flush()
 ```
