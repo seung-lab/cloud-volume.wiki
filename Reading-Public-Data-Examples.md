@@ -21,7 +21,8 @@ cv = CloudVolume(
     # parallel=True, # uncomment to try parallel download!
 )
 
-# 2. Download context around the point in the Neuroglancer link above.
+# 2. Download context around the point in the Neuroglancer link above
+#    into a numpy array.
 # argument one is the (x,y,z) coordinate from neuroglancer
 # mip=resolution level (smaller mips are higher resolution, highest is 0)
 # size is in voxels
