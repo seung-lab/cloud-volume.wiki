@@ -16,6 +16,7 @@ with GreenStorage('gs://testbucket/dataset/layer') as stor:
     files = stor.get_files([ ... ])
 
 # No Threading
+
 from cloudvolume.storage import SimpleStorage 
 
 stor = SimpleStorage('file:///path/to/dataset/')
