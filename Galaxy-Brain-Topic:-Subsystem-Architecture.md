@@ -9,8 +9,4 @@ Given these design parameters, the solution we've devised consists of the bullet
 - Convert the CloudVolume object into a front-end interface to back-end modules. This enables different modules to be recombined with culture-specific front-ends.  
 - Move "info", "provenance", and associated metadata accessors into a Metadata object. The metadata object can be shared by all subsystems or independent metadata can be assigned to a specific subsystem to achieve transparent cross-service fusion. Other image servers can design their own metadata objects to provide a uniform interface.    
 
-
-
-
-
-  
+This concept is still evolving and this document will become less vague over time.  
