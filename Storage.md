@@ -5,11 +5,16 @@ with Storage('s3://testbucket/dataset/layer') as stor:
     files = stor.get_files([ ... ])
 ```
 
-You can use `Storage` to read and write to S3 and Google Storage.
+`Storage` reads and writes local files and buckets on AWS S3 and Google Cloud Storage. It is threaded, robust to network interruption using random exponential backoff with seven retries, and uses a connection pool to avoid connection initiation overhead.  
 
-The Storage object is multi-threaded and so can offer a performance advantage
-compared to using raw libraries. Using the `with` statement ensures that
-Storage object threads are cleaned up.
+Storage object multi-threading can offer a performance advantage
+compared to using raw libraries. The `with` statement above ensures that
+Storage object threads are cleaned up (otherwise you'll need to call `.kill_threads()`.
 
-Stub
+Several varieties of Storage are available. Storage by default uses 20 preemptive Python threads. GreenStorage uses gevent cooperative thread pools (requires monkey patching). SimpleStorage is single threaded and is suitable for using with other threading solutions or for avoiding overhead associated with starting and stopping threads.  
+
+Additionally, SimpleStorage supports a dictionary interface, and using the `with` statement is not necessary as no threads need to be destructed. It will release its connection when the destructor is called.    
+
+
+
 
