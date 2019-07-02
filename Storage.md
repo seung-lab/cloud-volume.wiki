@@ -1,8 +1,27 @@
-```
+```python
+# Standard Threading
+
 from cloudvolume import Storage
 
 with Storage('s3://testbucket/dataset/layer') as stor:
     files = stor.get_files([ ... ])
+
+# Cooperative (Green) Threading
+
+import gevent.monkey
+gevent.monkey.patch_all(threads=False)
+from cloudvolume.storage import GreenStorage
+
+with GreenStorage('gs://testbucket/dataset/layer') as stor:
+    files = stor.get_files([ ... ])
+
+# No Threading
+from cloudvolume.storage import SimpleStorage 
+
+stor = SimpleStorage('file:///path/to/dataset/')
+content = stor.get_file('filename')
+content = stor['filename']
+stor['filename'] = content
 ```
 
 `Storage` reads and writes local files and buckets on AWS S3 and Google Cloud Storage. It is threaded, robust to network interruption using random exponential backoff with seven retries, and uses a connection pool to avoid connection initiation overhead.  
