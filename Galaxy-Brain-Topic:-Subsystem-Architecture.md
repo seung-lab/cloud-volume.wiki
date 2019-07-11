@@ -12,4 +12,69 @@ Given these design parameters, the solution we've devised consists of the bullet
 
 Expounding on that last point, the architecture of CloudVolume has been essentially inverted. The CloudVolume class was hollowed out and `__new__` has been overridden to return the appropriately configured frontend class (as of this writing either CloudVolumePrecomputed or CloudVolumeGraphene) based on the format. Each format is registered with a construction function that assembles the correct image source, mesh source, skeleton source, cache, and configuration options as applicable. It then feeds those objects into the frontend constructor and returns the built instance. 
 
+For example, here is how the standard Precomputed object is built:
 
+```python
+# __init__.py
+from .datasource.precomputed import register as register_precomputed
+registere_precomputed()
+```
+
+```python
+# in various places in cloudvolume.datasource.precomputed:
+
+from ...cloudvolume import register_plugin
+
+def register():
+  register_plugin('precomputed', create_precomputed)
+```
+
+def create_precomputed(
+    cloudpath, mip=0, bounded=True, autocrop=False,
+    fill_missing=False, cache=False, compress_cache=None,
+    cdn_cache=True, progress=False, info=None, provenance=None,
+    compress=None, non_aligned_writes=False, parallel=1,
+    delete_black_uploads=False, green_threads=False
+  ):
+    path = strict_extract(cloudpath)
+    config = SharedConfiguration(
+      cdn_cache=cdn_cache,
+      compress=compress,
+      green=green_threads,
+      mip=mip,
+      parallel=parallel,
+      progress=progress,
+    )
+
+    cache = CacheService(
+      cloudpath=(cache if type(cache) == str else cloudpath),
+      enabled=bool(cache),
+      config=config,
+      compress=compress_cache,
+    )
+
+    meta = PrecomputedMetadata(
+      cloudpath, cache=cache,
+      info=info, provenance=provenance,
+    )
+
+    image = PrecomputedImageSource(
+      config, meta, cache,
+      autocrop=bool(autocrop),
+      bounded=bool(bounded),
+      non_aligned_writes=bool(non_aligned_writes),
+      fill_missing=bool(fill_missing),
+      delete_black_uploads=bool(delete_black_uploads),
+    )
+
+    mesh = PrecomputedMeshSource(meta, cache, config)
+    skeleton = PrecomputedSkeletonSource(meta, cache, config)
+
+    return CloudVolumePrecomputed(
+      meta, cache, config, 
+      image, mesh, skeleton,
+      mip
+    )
+```
+
+Follow this example for building your own plugin.
