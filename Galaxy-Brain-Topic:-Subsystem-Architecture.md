@@ -17,7 +17,7 @@ For example, here is how the standard Precomputed object is built:
 ```python
 # __init__.py
 from .datasource.precomputed import register as register_precomputed
-registere_precomputed()
+register_precomputed()
 ```
 
 ```python
@@ -29,6 +29,7 @@ def register():
   register_plugin('precomputed', create_precomputed)
 ```
 
+```python
 def create_precomputed(
     cloudpath, mip=0, bounded=True, autocrop=False,
     fill_missing=False, cache=False, compress_cache=None,
