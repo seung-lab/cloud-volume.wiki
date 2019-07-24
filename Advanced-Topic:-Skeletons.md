@@ -73,6 +73,8 @@ There is an optional stand-alone viewer based on matplotlib (not installed by de
 skel.viewer()
 ```
 
+![A spiny dendrite with vertices colored by radius.](https://user-images.githubusercontent.com/2517065/61756017-1e7a4d80-ad88-11e9-9b6c-9bf6ec726dad.png)
+
 # Creating Skeletons
 
 There are many ways to create skeletons, but there are a few libraries in particular that are being developed by our lab members and collaborators that are designed for large scale operation:  
