@@ -49,7 +49,7 @@ bytes = skel.encode() # encode to Precomputed format (bytes)
 skel = PrecomputedSkeleton.decode(bytes) # decode from the Precomputed format
 
 skel = skel.crop(slices or bbox) # eliminate vertices and edges outside bbox
-skel = skel.consolidate() # eliminate duplicate vertices and edges
+skel = skel.consolidate() # eliminate duplicate vertices and edges and disconnected vertices
 skel3 = skel.merge(skel2) # merge two skeletons into one
 skel = skel.clone() # create copy
 skel = PrecomputedSkeleton.from_swc(swcstr) # decode an SWC file
