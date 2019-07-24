@@ -77,7 +77,7 @@ pip install matplotlib
 skel.viewer()
 ```
 
-![A spiny dendrite with vertices colored by radius.](https://user-images.githubusercontent.com/2517065/61756017-1e7a4d80-ad88-11e9-9b6c-9bf6ec726dad.png)
+![A spiny dendrite with vertices colored by radius.](https://user-images.githubusercontent.com/2517065/61757355-2c32d180-ad8e-11e9-9dc0-c864e2a12839.png)
 
 # Creating Skeletons
 
