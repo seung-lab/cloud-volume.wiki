@@ -1,3 +1,5 @@
+# Volumetric Images
+
 ```python3
 from cloudvolume import CloudVolume, view, hyperview
 
@@ -62,6 +64,36 @@ The microviewer server uses the standard Python http.server (formerly the Simple
 The client is in Javascript and is based on the open source custom 2D canvas renderer written for eyewire.org called [DataCube](https://github.com/seung-lab/data-cube-x). DataCube's represents volumetric images as 1D typed arrays that allows for the computation of 2D axial slices as both ordinary images and as canvas imagedata. The small and self-contained footprint makes it simple to include in many different contexts. The simplicity of the representation makes it easy to apply transforms to the data, though care is required to make such operations fast enough for real time rendering.
 
 Consider using DataCube in your own project: https://github.com/seung-lab/data-cube-x 
+
+# Meshes  
+
+```bash
+pip install cloud-volume[mesh_viewer]
+```
+
+```python
+from cloudvolume import CloudVolume
+cv = CloudVolume(...)
+m = cv.mesh.get(1)
+m.viewer()
+```
+CloudVolume also supports a limited OpenGL based viewer for meshes based on vtk. vtk is a large dependency, so we made it optional. Currently we are only plotting the point cloud of the vertices, but over time the viewer will be improved. The plot is interactive; clicking and holding down the left mouse button will rotate the object.
+
+# Skeletons
+
+```bash
+pip install cloud-volume[skeleton_viewer]
+```
+
+```python
+from cloudvolume import CloudVolume
+cv = CloudVolume(...)
+skel = cv.skeleton.get(1)
+skel.viewer()
+```
+CloudVolume also supports a limited matplotlib based viewer for skeletons. matplotlib can be more difficult to use on non-linux systems, so we made it optional. The GUI is interactive; you can rotate the skeleton to get a better look at it. The vertices are color coded by the size of the radius from each vertex to the nearest surface (which can include internal holes).
+
+![A spiny dendrite with vertices colored by radius.](https://user-images.githubusercontent.com/2517065/61757355-2c32d180-ad8e-11e9-9dc0-c864e2a12839.png)
 
 --  
 Made with <3.
