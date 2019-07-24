@@ -67,7 +67,11 @@ The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
 
 # Viewer
 
-There is an optional stand-alone viewer based on matplotlib (not installed by default), which plots a skeleton in 3D in an interactive graph. The vertices form a heat map colored indexed by the value of the radii.
+There is an optional stand-alone viewer based on matplotlib (not installed by default), which plots a skeleton in 3D in an interactive graph. The vertices form a heat map colored indexed by the value of the radii. Unfortunately, matplotlib is more difficult to get working outside of a linux environment, but it is certainly possible.
+
+```bash
+pip install matplotlib
+```
 
 ```python
 skel.viewer()
