@@ -74,10 +74,12 @@ pip install cloud-volume[mesh_viewer]
 ```python
 from cloudvolume import CloudVolume
 cv = CloudVolume(...)
-m = cv.mesh.get(1)
-m.viewer()
+mesh = cv.mesh.get(1)
+mesh.viewer()
 ```
 CloudVolume also supports a limited OpenGL based viewer for meshes based on vtk. vtk is a large dependency, so we made it optional. Currently we are only plotting the point cloud of the vertices, but over time the viewer will be improved. The plot is interactive; clicking and holding down the left mouse button will rotate the object.
+
+![A point cloud representation of a mesh.](https://user-images.githubusercontent.com/2517065/61831282-660de180-ae3b-11e9-9a2b-56c4f73c80f9.png)
 
 # Skeletons
 
