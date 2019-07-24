@@ -12,6 +12,9 @@ skel.vertices # numpy array shape is (Nv, 3)
 skel.edges # numpy array shape is (Nv, 2)
 skel.radii # numpy array shape is (Nv, 1)
 skel.vertex_types # numpy array shape is (Nv, 1)
+
+# Stand-Alone Visualization
+skel.viewer() # requires matplotlib which is not installed by default
 ```
 
 # Skeleton Format
