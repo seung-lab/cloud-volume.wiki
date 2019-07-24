@@ -65,6 +65,14 @@ PrecomputedSkeleton.equivalent(skel1, skel2) # ...even if there are differences 
 
 The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
 
+# Viewer
+
+There is an optional stand-alone viewer based on matplotlib (not installed by default), which plots a skeleton in 3D in an interactive graph. The vertices form a heat map colored indexed by the value of the radii.
+
+```python
+skel.viewer()
+```
+
 # Creating Skeletons
 
 There are many ways to create skeletons, but there are a few libraries in particular that are being developed by our lab members and collaborators that are designed for large scale operation:  
