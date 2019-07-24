@@ -8,8 +8,8 @@ seg_vol = CloudVolume(...)
 img = channel_vol[...]
 seg = seg_vol[...]
 
-img.view() # works on VolumeCutouts
-seg.view() # segmentation type derived from info file
+img.viewer() # works on VolumeCutouts
+seg.viewer() # segmentation type derived from info file
 view(img) # alternative for arbitrary numpy arrays
 view(seg, segmentation=True) 
 hyperview(img, seg) # img and seg shape must match
