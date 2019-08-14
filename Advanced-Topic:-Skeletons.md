@@ -45,8 +45,8 @@ skel.vertex_types # numpy array shape is (Nv, 1)
 
 skel.empty() # boolean
 
-bytes = skel.encode() # encode to Precomputed format (bytes)
-skel = PrecomputedSkeleton.decode(bytes) # decode from the Precomputed format
+bytes = skel.to_precomputed() # encode to Precomputed format (bytes)
+skel = PrecomputedSkeleton.from_precomputed(bytes) # decode from the Precomputed format
 
 skel = skel.crop(slices or bbox) # eliminate vertices and edges outside bbox
 skel = skel.consolidate() # eliminate duplicate vertices and edges and disconnected vertices
