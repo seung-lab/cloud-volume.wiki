@@ -93,3 +93,8 @@ There are also other libraries (usually) by other members of the connectomics co
 
 - [ImageProcessing](https://github.com/funkey/imageprocessing) (C++) - TEASAR on binary image volumes 
 - [Skeletonizer](https://github.com/schlegelp/skeletonizer) (Python) - Skeletonization by laplacian mesh contraction, [still under construction](https://github.com/seung-lab/kimimaro/issues/8#issuecomment-490856715) as of this writing.   
+
+# References
+
+1. R. Cannona, D. Turner, G. Pyapali, H. Wheal. "An on-line archive of reconstructed hippocampal neurons".  Journal of Neuroscience Methods. Volume 84, Issues 1–2, 1 October 1998, Pages 49-54 doi: 10.1016/S0165-0270(98)00091-0 ([link](https://www.sciencedirect.com/science/article/pii/S0165027098000910?via%3Dihub)) *- defines the SWC format*
+
