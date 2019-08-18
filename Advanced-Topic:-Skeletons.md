@@ -63,7 +63,7 @@ skel1 == skel2 # check if contents of internal arrays match
 PrecomputedSkeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
 ```
 
-The SWC file format is documented here: http://research.mssm.edu/cnic/swc.html
+The SWC file format was defined by Cannona et al. [1]. [This website](https://web.archive.org/web/20180423163403/http://research.mssm.edu/cnic/swc.html) saved in the Internet Archive has a good explanation.
 
 # Viewer
 
