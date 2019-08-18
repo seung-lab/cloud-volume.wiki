@@ -1,4 +1,4 @@
-# Example
+# Short Example
 ```python3
 skel = vol.skeleton.get(SEGID) 
 skels = vol.skeleton.get([ SEGID, SEGID, ... ]) # threaded download 
