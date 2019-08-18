@@ -32,10 +32,12 @@ Filename: `$CLOUDPATH/skeletons/$SEGID`
 | Units         | -                 | -                | nm           | -             | nm           | -                    | 
 | Required      | Yes               | Yes              | Yes          | Yes           | Optional     | Optional, Req. Radii | 
 
-# PrecomputedSkeleton Examples
+# Skeleton Examples
 
 ```python3
-skel = PrecomputedSkeleton(VERTICES, EDGES, RADII, VERTEX_TYPES, SEGID)
+from cloudvolume import Skeleton
+
+skel = Skeleton(VERTICES, EDGES, RADII, VERTEX_TYPES, SEGID)
 
 skel.id # segment ID
 skel.vertices # numpy array shape is (Nv, 3)
@@ -46,13 +48,13 @@ skel.vertex_types # numpy array shape is (Nv, 1)
 skel.empty() # boolean
 
 bytes = skel.to_precomputed() # encode to Precomputed format (bytes)
-skel = PrecomputedSkeleton.from_precomputed(bytes) # decode from the Precomputed format
+skel = Skeleton.from_precomputed(bytes) # decode from the Precomputed format
 
 skel = skel.crop(slices or bbox) # eliminate vertices and edges outside bbox
 skel = skel.consolidate() # eliminate duplicate vertices and edges and disconnected vertices
 skel3 = skel.merge(skel2) # merge two skeletons into one
 skel = skel.clone() # create copy
-skel = PrecomputedSkeleton.from_swc(swcstr) # decode an SWC file
+skel = Skeleton.from_swc(swcstr) # decode an SWC file
 skel_str = skel.to_swc() # convert to SWC file in string representation
 
 skel.cable_length() # sum of all edge lengths
@@ -60,7 +62,7 @@ skel = skel.downsample(2) # reduce size of skeleton by factor of 2, preserves br
 skels = skel.components() # return a list of all the connected components in this skeleton
 
 skel1 == skel2 # check if contents of internal arrays match
-PrecomputedSkeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
+Skeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
 ```
 
 The SWC file format was defined by Cannona et al. [1]. [This website](https://web.archive.org/web/20180423163403/http://research.mssm.edu/cnic/swc.html) saved in the Internet Archive has a good explanation.
