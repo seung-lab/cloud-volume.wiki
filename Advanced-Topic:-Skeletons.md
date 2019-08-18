@@ -19,7 +19,7 @@ skel.viewer() # requires matplotlib which is not installed by default
 
 # Default Skeleton Format
 
-Skeletons are visible in the Seung Lab version of Neuroglancer. We use a binary format to represent the skeleton tree. Neuroglancer understands vertices and edges, and doesn't crash if more data are provided. We take advantage of this to provide the extended attributes Radii and [SWC](http://research.mssm.edu/cnic/swc.html) Vertex Type.
+Skeletons are visible in Neuroglancer. We use a binary format to represent the skeleton tree. Neuroglancer understands vertices and edges, and doesn't crash if more data are provided. We take advantage of this to provide the extended attributes Radii and [SWC](https://web.archive.org/web/20180423163403/http://research.mssm.edu/cnic/swc.html) Vertex Type. The Precomputed format also supports custom extended vertex attributes.
 
 Filename: `$CLOUDPATH/skeletons/$SEGID`  
 
