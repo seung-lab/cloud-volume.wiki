@@ -65,7 +65,13 @@ skel1 == skel2 # check if contents of internal arrays match
 Skeleton.equivalent(skel1, skel2) # ...even if there are differences like differently numbered edges
 ```
 
-The SWC file format was defined by Cannona et al. [1]. [This website](https://web.archive.org/web/20180423163403/http://research.mssm.edu/cnic/swc.html) saved in the Internet Archive has a good explanation.
+The SWC file format was defined by Cannona et al. [1]. [This website](https://web.archive.org/web/20180423163403/http://research.mssm.edu/cnic/swc.html) saved in the Internet Archive has a good explanation. The SWC files we generate may contain multiple connected components (i.e. multiple roots). You can avoid this by generating a separate SWC for each component:
+
+```python
+for i, skel in enumerate(skeleton.components()):
+  with open(str(skel.id) + '-' + str(i) + '.swc', 'wt') as f:
+    f.write(skel.to_swc())
+```
 
 # Viewer
 
@@ -76,7 +82,14 @@ pip install matplotlib
 ```
 
 ```python
-skel.viewer()
+skel.viewer() # default
+
+skel.viewer(
+   draw_vertices=True,
+   draw_edges=True,
+   units='nm',
+   color_by='radius', # aka 'r' or 'components' aka 'c'
+)
 ```
 
 ![A spiny dendrite with vertices colored by radius.](https://user-images.githubusercontent.com/2517065/61757355-2c32d180-ad8e-11e9-9dc0-c864e2a12839.png)
