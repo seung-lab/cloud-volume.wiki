@@ -3,8 +3,22 @@
 
 from cloudvolume import Storage
 
+uploadable_files = [ (filename, content) for filename, content in ... ]
+
 with Storage('s3://testbucket/dataset/layer') as stor:
     files = stor.get_files([ ... ])
+    stor.put_files(
+        uploadable_files, 
+        content_type='application/octet-stream', 
+        compress='gzip', 
+        cache_control='no-cache'  
+    )
+
+    info = stor.get_json('info')
+    stor.put_json('info', info)
+
+    result = stor.exists([ filenames ... ])
+    stor.delete_files([ filenames ... ])
 
 # Cooperative (Green) Threading
 
