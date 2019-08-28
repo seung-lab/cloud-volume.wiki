@@ -20,6 +20,12 @@ with Storage('s3://testbucket/dataset/layer') as stor:
     result = stor.exists([ filenames ... ])
     stor.delete_files([ filenames ... ])
 
+    filenames = stor.list_files()
+    filenames = stor.list_files(prefix="abc123")
+
+    # if flat=True, only return results from the specified directory level
+    filenames = stor.list_files(prefix="abc123", flat=True) 
+
 # Cooperative (Green) Threading
 
 import gevent.monkey
