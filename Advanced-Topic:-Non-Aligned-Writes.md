@@ -6,7 +6,7 @@ from cloudvolume import CloudVolume
 vol = CloudVolume('gs://test/test/test/')
 vol.bounds # Bbox( [0,0,0], [500, 500, 500] )
 vol.underlying # (100, 100, 100)
-black = np.zeros(shape=(64,64,64), dtype=vol.dtype)
+black = np.zeros(shape=(100,100,100), dtype=vol.dtype)
 vol[0:100, 0:100, 0:100] = black # works!
 vol[1:101, 0:100, 0:100] = black # DIES
 vol.non_aligned_writes = True
