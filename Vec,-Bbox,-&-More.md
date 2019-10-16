@@ -36,6 +36,7 @@ A major advantage to using Bbox is that it serves as an seamless intermediary be
 bbx = Bbox.from_slices(np.s_[...])
 bbx = Bbox.from_filename('0-5_6-17_20-30')
 bbx = Bbox.from_list( [ 0, 1, 2, 3, 4, 5, 6 ] )
+bbx = Bbox.from_points( [[ 0, 0, 0], ... ] ) # point cloud
 img = vol[ bbx ]
 
 with open( bbx.to_filename(), 'w') as f:
