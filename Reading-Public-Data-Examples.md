@@ -80,5 +80,6 @@ from cloudvolume import CloudVolume
 # it is through the public https interface rather than the authenticated 
 # interface. This is for the raw images, not the graph representation 
 # of the proofread labels.
+segid = 720575940631525604
 cv = CloudVolume('URL_GOES_HERE', progress=True, use_https=True)
-cv.mesh.save(SEGID) # Saves an OBJ to disk as SEGID.obj
+cv.mesh.save(segid) # Saves an OBJ to disk as 720575940631525604.obj
