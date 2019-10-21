@@ -66,3 +66,15 @@ cv.mesh.save(13, file_format='obj')
 
 # cv.cache.flush()
 ```
+
+### FlyWire Variation
+
+```python
+from cloudvolume import CloudVolume
+
+# Install your chunkedgraph-secret.json 
+# use_https makes sure that when Google servers are accessed, it
+# is through the public https interface rather than the authenticated 
+# interface.
+cv = CloudVolume('URL_GOES_HERE', progress=True, use_https=True)
+cv.mesh.save(SEGID) # Saves an OBJ to disk as SEGID.obj
