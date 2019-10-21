@@ -71,13 +71,14 @@ cv.mesh.save(13, file_format='obj')
 
 This is a simplified example for new users in the FlyWire ([flywire.ai](https://flywire.ai)) community. 
 
-You'll first need to install `~/.cloudvolume/secrets/chunkedgraph-secret.json` for the dataset you are working on.
+You'll first need to install `~/.cloudvolume/secrets/chunkedgraph-secret.json` for the dataset you are working on. This provides authenticated access to the server that contains the proofread representation of neurons.
 
 ```python
 from cloudvolume import CloudVolume
 
-# use_https makes sure that when Google servers are accessed, it
-# is through the public https interface rather than the authenticated 
-# interface.
+# use_https makes sure that when Google Cloud Storage servers are accessed, 
+# it is through the public https interface rather than the authenticated 
+# interface. This is for the raw images, not the graph representation 
+# of the proofread labels.
 cv = CloudVolume('URL_GOES_HERE', progress=True, use_https=True)
 cv.mesh.save(SEGID) # Saves an OBJ to disk as SEGID.obj
