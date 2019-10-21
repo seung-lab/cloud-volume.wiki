@@ -71,10 +71,11 @@ cv.mesh.save(13, file_format='obj')
 
 This is a simplified example for new users in the FlyWire ([flywire.ai](https://flywire.ai)) community. 
 
+You'll first need to install `~/.cloudvolume/secrets/chunkedgraph-secret.json` for the dataset you are working on.
+
 ```python
 from cloudvolume import CloudVolume
 
-# Install your chunkedgraph-secret.json 
 # use_https makes sure that when Google servers are accessed, it
 # is through the public https interface rather than the authenticated 
 # interface.
