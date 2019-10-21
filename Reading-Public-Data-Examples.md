@@ -69,7 +69,7 @@ cv.mesh.save(13, file_format='obj')
 
 ### FlyWire Variation
 
-This is a simplified example for new users in the FlyWire (flywire.ai) community. 
+This is a simplified example for new users in the FlyWire ([flywire.ai](https://flywire.ai)) community. 
 
 ```python
 from cloudvolume import CloudVolume
