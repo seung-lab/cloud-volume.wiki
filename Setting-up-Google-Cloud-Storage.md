@@ -91,7 +91,7 @@ On your desktop, create a file named `cors.json` with the following contents. It
 [
     {
       "origin": ["*"],
-      "responseHeader": ["Content-Type"],
+      "responseHeader": ["Content-Type", "Range"],
       "method": ["GET", "HEAD"],
       "maxAgeSeconds": 3600
     }
