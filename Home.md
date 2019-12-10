@@ -26,3 +26,4 @@ Every skill you learn here will help bring us all closer to the day when you can
 ## Galaxy Brain Topics  
 
 - [Plugin System Architecture](https://github.com/seung-lab/cloud-volume/wiki/Galaxy-Brain-Topic:-Subsystem-Architecture)
+- [Policy](https://github.com/seung-lab/cloud-volume/wiki/Policy)
