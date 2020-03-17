@@ -16,6 +16,6 @@ The master branch must pass automated testing, even prior to release of a new ve
 
 ### Python 2.7 End-of-Life
 
-Python 2.7's End of Life date is January, 1 2020. CloudVolume will support Python 2.7 up to that point. Numpy will be dropping support on January 1. We will monitor Python 2.7 usage on PyPI stats to see if it drops and revisit this in March 2020. As of December 2019, 2.7 usage was low but not insignificant. It was higher than Python 3.4 and 3.8 and similar to Python 3.5. https://pypistats.org/packages/cloud-volume
+Python 2.7's End of Life date is January, 1 2020. CloudVolume will support Python 2.7 up to that point. Numpy will be dropping support on January 1. We will monitor Python 2.7 usage on PyPI stats to see if it drops and revisit this in June 2020. As of March 2020, 2.7 usage was low but not insignificant. It was higher than Python 3.4 and 3.8 and similar to Python 3.5. https://pypistats.org/packages/cloud-volume
 
-*Adopted Feb. 11, 2019; Amended Dec. 10, 2019.*
+*Adopted Feb. 11, 2019; Amended Dec. 10, 2019, March 16, 2020.*
