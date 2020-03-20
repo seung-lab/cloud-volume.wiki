@@ -22,7 +22,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [C vs. Fortran Order](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-C-vs-Fortran-Order)
 - [fpzip & kempression](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-fpzip-and-kempressed-Encodings)
 - [Skeletons](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Skeletons)
-- [Graphene Internals](https://github.com/seung-lab/cloud-volume/wiki/Graphene)
+- [Graphene](https://github.com/seung-lab/cloud-volume/wiki/Graphene)
 
 ## Galaxy Brain Topics  
 
