@@ -8,7 +8,9 @@ Image Credit: Sven Dorkenwald
 
 ## Levels
 
-The PyChunkGraph level is indicated, as above, by the first eight bits of the segment ID. The graph is assembled into a hierarchy of levels to make representing multiple resolutions of edits possible. Level numbering starts at 1 instead of 0 due to the PyChunkGraph's genesis in Julia.
+The PyChunkGraph level is indicated, as above, by the first eight bits of the segment ID. The graph is assembled into a hierarchy of levels to make representing multiple resolutions of edits possible. Level numbering starts at 1 instead of 0 due to the PyChunkGraph's genesis in Julia.  
+
+Our largest two datasets have 10 and 12 levels respectively. 
 
 | Level | Representation                                        |
 |-------|-------------------------------------------------------|
