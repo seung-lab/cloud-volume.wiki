@@ -35,7 +35,7 @@ Dynamic meshes will be created on-demand as proofreading edits generate meshing 
 
 ```
 meshes
-   |- info
+   |- info # contains sharding information
    |\
    | inital
    |   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12   # levels of the chunk graph
