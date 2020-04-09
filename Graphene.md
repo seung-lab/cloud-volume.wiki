@@ -31,7 +31,7 @@ The meshes will be initially created using [zmesh](https://github.com/seung-lab/
 
 ### The Sharded Format
 
-
+With the exception of the lowest level of the graph server (L2) which can mesh and generate a shard file directly, each additional level of meshing requires 
 
 
 
