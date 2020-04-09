@@ -38,14 +38,14 @@ meshes
    |
    |\
    | inital
-   |   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+   |   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12   # levels of the chunk graph
    |    \
    |    `121951224-0ea.shard`, ... (made up example, each shard contains many meshes) 
    |
    |\
    | dynamic
    |   \
-   |   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
+   |   2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12   # levels of the chunk graph
    |    \
    |    `737912791273`, ... (made up example, each file contains one mesh)
 ```
