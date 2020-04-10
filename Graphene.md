@@ -68,7 +68,7 @@ If ping is 12 msec, then 36 msec of RTT is built into the request. This leaves 1
 In order to keep the size of minishard indicies to a reasonable size, we will need to progressively increase the number of shards and the number of minishards as the levels of the chunk graph are ascended. Since it makes sense to treat each L2 chunk as a single shard, we start at 0 shard bits. Given an L2 test region for fly, it seems that a 256x256x512 area contained ~6k labels. With a fan out of 2^3 per a chunk level, and Z getting truncated at 7062 slices, I attempted to balance the caching chance with download size in the below chart.
 
 ```
-For number of labels in a 256x256x512 L2 chunk:
+Based on the number of labels in a 256x256x512 L2 chunk, Fan Out = 2, and truncation in Z at 7062 slices.
 
 Level	    Labels	S. Bits	MS.Bits	MS. kiB	Idx kiB	%Cached Bits Left (64 allotted)	
 2	      6048      0	4	8.86	0.03125	100.0%	60	
@@ -81,6 +81,14 @@ Level	    Labels	S. Bits	MS.Bits	MS. kiB	Idx kiB	%Cached Bits Left (64 allotted)
 9	1585446912	10	10	35.44	2	0.1%	44	
 10	6341787648	10	12	35.44	8	0.1%	42	
 
+Key:
+Labels: The number of individual labels in a given chunk.
+S. Bits: 2^sbits = the number of shards per a chunk.
+MS. Bits: 2^msbits = the number of minishards in each shard
+MS kib: The estimated size of a minishard in kibibytes 
+Idx. Kib: The size of the fixed index that must be read first (and is cachable).
+%Cached: The chance that the second request of a random label in the chunk would encounter a cached fixed index, avoiding a request.
+Bits Left: Number of bits remaining in a 64-bit integer for allocating to preshift bits, shard bits, and minishard bits.
 ```
 
 In an interesting twist, it seems that a faster connection would result in even more efficient downloads than expected. The maximum size of the indices rises with connection speed, which enables the use of fewer shards, hence making more effective use of the cache.   
