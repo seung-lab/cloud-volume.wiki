@@ -83,4 +83,5 @@ Level	    Labels	S. Bits	MS.Bits	MS. kiB	Idx kiB	%Cached Bits Left (64 allotted)
 
 ```
 
+In an interesting twist, it seems that a faster connection would result in even more efficient downloads than expected. The maximum size of the indices rises with connection speed, which enables the use of fewer shards, hence making more effective use of the cache.
 
