@@ -65,7 +65,7 @@ As a rule of thumb, we should aim to make it so that reading a single uncached m
 
 If ping is 12 msec, then 36 msec of RTT is built into the request. This leaves 164 msec (150 kiB). To download a small 100 kB mesh, this leaves 50 kiB for fetching indices. gzip decodes at around 18 MB/sec, so it should take about 5 msec to decode. It is difficult to find reliable data on draco, this [blog post](https://medium.com/box-developer-blog/showdown-3d-model-compression-at-scale-draco-vs-open3dgc-c9618b7d64d8) is the best I've found. 
 
-In order to keep the size of minishard indicies to a reasonable size, we will need to progressively increase the number of shards and the number of minishards as the levels of the chunk graph are ascended. Since it makes sense to treat each L2 chunk as a single shard, we start at 0 shard bits. Given a test region in the watershed for fly, it seems that a 256x256x512 area contained ~37k labels. With a fan out of 2^3 per a chunk level, it looks like a single shard with 512 minishards would have about 234MB of data in a single index.
+In order to keep the size of minishard indicies to a reasonable size, we will need to progressively increase the number of shards and the number of minishards as the levels of the chunk graph are ascended. Since it makes sense to treat each L2 chunk as a single shard, we start at 0 shard bits. Given an L2 test region for fly, it seems that a 256x256x512 area contained ~6k labels. With a fan out of 2^3 per a chunk level, and Z getting truncated at 7062 slices, I attempted to balance the caching chance with download size in the below chart.
 
 ```
 For number of labels in a 256x256x512 L2 chunk:
