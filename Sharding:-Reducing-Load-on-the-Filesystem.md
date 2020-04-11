@@ -16,6 +16,32 @@ Image Credit: Oluwaseun Ogedengbe
 
 See the [sharding specification](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md) for implementation details. [1]
 
+## The `"sharding"` Info Key
+
+Sharding meta information is located in the "sharding" key of the main info file for images, a special mesh info file, or a special skeleton info file. It has the following format:
+
+```python
+"sharding": {
+      "@type": "neuroglancer_uint64_sharded_v1",
+      "preshift_bits": 4,
+      "hash": "murmurhash3_x86_128", # also could be "identity"
+      "minishard_bits": 9,
+      "shard_bits": 3, 
+      "minishard_index_encoding": "gzip", # gzip or raw
+      "data_encoding": "raw" # gzip or raw
+},
+```
+`preshift_bits` + `minishard_bits` + `shard_bits` <= 64
+
+The json above can be used to synthesize a `ShardingSpecification`, which is a CloudVolume class necessary to locate and read shard  files, as follows:
+
+```python
+from cloudvolume.datasource.precomputed.sharding import ShardingSpecification
+
+spec = ShardingSpecification.from_dict(info['sharding'])
+```
+
+
 ## Reading a Shard File
 
 There are two aspects to reading a shard file:
@@ -23,11 +49,13 @@ There are two aspects to reading a shard file:
 1. Locating the shard file.  
 2. Reading data from it.
 
-In order to locate the file, you must know what kind of data you're looking for. For Precomputed images, the name of the file is based on the bounding box the shard represents. For meshes and labels, it is based on a manually specified number of bits ("shard bits") as well as an adjustment factor ("preshift bits") that are extracted from a hash of the segment ID and looks like (as in the diagram above) `o6e.shard`. The hash function typically used is the non-cryptographically secure [murmurhash3_x86_128](https://github.com/wc-duck/pymmh3). [2][3]
+In order to locate the file, you must know what kind of data you're looking for. For Precomputed images, the name of the file is based on the bounding box the shard represents. For meshes and labels, it is based on a manually specified number of bits ("shard bits") as well as an adjustment factor ("preshift bits") that are extracted from a hash of the segment ID and looks like (as in the diagram above) `o6e.shard`. The hash function typically used is the non-cryptographically secure [murmurhash3_x86_128](https://github.com/wc-duck/pymmh3). [2][3] 
 
 Once you know which file the data is located in, it is necessary to know the number of "minishard bits" and "preshift bits" in order to extract the minishard number from the segment ID's hash. This allows you to read the correct byte range of the minishard index from the corresponding row of the fixed width index as in the figure above. You then read the minishard index, extract the byte range of the segment you care about, and read the data from there. Both the minishard index and the data themselves may be gzip compressed (other compressions schemes are possible, but not supported in Neuroglancer).
 
 As of this writing, CloudVolume implements this using the [ShardReader class](https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297). [4] The `ShardReader` class is integrated into the sharded versions of accessors that have been implemented. As of this writing, sharded readers have been incorporated into Precomputed Images and Skeletons. We are designing support for [Graphene Meshes](https://github.com/seung-lab/cloud-volume/wiki/Graphene) [5].
+
+As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat: If change the sharding info in the 
 
 
 ## Synthesizing a Shard File
