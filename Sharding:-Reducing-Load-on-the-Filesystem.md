@@ -14,12 +14,27 @@ The shard file format is a container for arbitrary files, but typically used for
 
 Image Credit: Oluwaseun Ogedengbe  
 
-See the [sharding specification](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md) for implementation details.
+See the [sharding specification](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md) for implementation details. [1]
 
 ## Reading a Shard File
 
+There are two aspects to reading a shard file:
+
+1. Locating the shard file.  
+2. Reading a file from it.
+
+In order to locate the file, you must know what kind of data you're looking for. For Precomputed images, the name of the file is based on the bounding box the shard represents. For meshes and labels, it is based on a manually specified number of bits ("shard bits") as well as an adjustment factor ("preshift bits") that are extracted from a hash of the segment ID and looks like (as in the diagram above) `o6e.shard`. The hash function typically used is the non-cryptographically secure [murmurhash3_x86_128](https://github.com/wc-duck/pymmh3). [2][3]
+
+Once you know which file the data is located in, it is necessary to know the number of "minishard bits" and "preshift bits" in order to extract the minishard number from the segment ID's hash.
+
+
+
 ## Synthesizing a Shard File
+
+## Designing a ShardingSpecification
 
 ## References
 
-1. J. Maitin-Shepard. Sharded Format Specification. Github. Accessed April 2020. ([link](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md))
+1. J. Maitin-Shepard. "Sharded Format Specification". Github. Accessed April 11, 2020. ([link](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md))
+2. F. Kihlander et al. "PYMMH3 -  a pure python MurmurHash3 implementation". Github. Accessed April 11, 2020. https://github.com/wc-duck/pymmh3
+3. A. Appleby. "MurmurHash3.cpp". Github. Accessed April 11, 2020. ([link](https://github.com/aappleby/smhasher/blob/master/src/MurmurHash3.cpp))
