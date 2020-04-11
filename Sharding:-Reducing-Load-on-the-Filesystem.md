@@ -13,6 +13,10 @@ The shard file format is a container for arbitrary files, but typically used for
 
 See the [sharding specification](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md) for implementation details.
 
+## Reading a Shard File
+
+## Synthesizing a Shard File
+
 ## References
 
 1. J. Maitin-Shepard. Sharded Format Specification. Github. Accessed April 2020. ([link](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md))
