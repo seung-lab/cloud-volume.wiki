@@ -21,12 +21,13 @@ See the [sharding specification](https://github.com/google/neuroglancer/blob/mas
 There are two aspects to reading a shard file:
 
 1. Locating the shard file.  
-2. Reading a file from it.
+2. Reading data from it.
 
 In order to locate the file, you must know what kind of data you're looking for. For Precomputed images, the name of the file is based on the bounding box the shard represents. For meshes and labels, it is based on a manually specified number of bits ("shard bits") as well as an adjustment factor ("preshift bits") that are extracted from a hash of the segment ID and looks like (as in the diagram above) `o6e.shard`. The hash function typically used is the non-cryptographically secure [murmurhash3_x86_128](https://github.com/wc-duck/pymmh3). [2][3]
 
-Once you know which file the data is located in, it is necessary to know the number of "minishard bits" and "preshift bits" in order to extract the minishard number from the segment ID's hash.
+Once you know which file the data is located in, it is necessary to know the number of "minishard bits" and "preshift bits" in order to extract the minishard number from the segment ID's hash. This allows you to read the correct byte range of the minishard index from the corresponding row of the fixed width index as in the figure above. You then read the minishard index, extract the byte range of the segment you care about, and read the data from there. Both the minishard index and the data themselves may be gzip compressed (other compressions schemes are possible, but not supported in Neuroglancer).
 
+As of this writing, CloudVolume implements this using the [ShardReader class](https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297). The `ShardReader` class is integrated into the sharded versions of accessors that have been implemented. As of this writing, sharded readers have been incorporated into Precomputed Images and Skeletons. We are designing support for [Graphene Meshes]().
 
 
 ## Synthesizing a Shard File
@@ -38,3 +39,5 @@ Once you know which file the data is located in, it is necessary to know the num
 1. J. Maitin-Shepard. "Sharded Format Specification". Github. Accessed April 11, 2020. ([link](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md))
 2. F. Kihlander et al. "PYMMH3 -  a pure python MurmurHash3 implementation". Github. Accessed April 11, 2020. https://github.com/wc-duck/pymmh3
 3. A. Appleby. "MurmurHash3.cpp". Github. Accessed April 11, 2020. ([link](https://github.com/aappleby/smhasher/blob/master/src/MurmurHash3.cpp))
+4. W. Silversmith. "ShardReader". Github. Accessed April 11, 2020. ([link])(https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297))
+5. W. Silversmith. "Graphene: Format for Large Scale Proofreading". Accessed April 11, 2020. ([link](https://github.com/seung-lab/cloud-volume/wiki/Graphene)) (*Note that this is a simple description of Graphene that as relates to CloudVolume. Graphene is the work of many people and my involvement has been peripheral until now.*)
