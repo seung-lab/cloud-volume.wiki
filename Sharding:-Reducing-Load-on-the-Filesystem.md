@@ -6,6 +6,11 @@ With cloud storage vendors, this complication is passed onto customers in the fo
 
 Therefore, to remain cost efficient when producing these large datasets, we need a way of compacting files together while retaining random access to individual files.
 
+## The Shard File
+
+The shard file format is a container for arbitrary files, but typically used for images, meshes, and skeletons. It works by grouping together a set of files based on a hash of their file name and storing them such that they can be read in isolation using partial file reads using byte offsets. The individual file is located by consulting two levels of indices. The first index is located at the beginning of the file and is of fixed size so that a reader will know beforehand how to access it. This index read points to a second index containing an arbitrarily sized listing of segment ids and byte ranges. The third read accesses the data required directly.
+
+
 ## References
 
 1. J. Maitin-Shepard. Sharded Format Specification. Github. Accessed April 2020. ([link](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md))
