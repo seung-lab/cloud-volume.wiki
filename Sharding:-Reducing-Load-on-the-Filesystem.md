@@ -56,6 +56,13 @@ As of this writing, CloudVolume implements this using the [ShardReader class](ht
 
 In order to read a shard, `ShardReader` absolutely requires a `ShardingSpecification` instance. As implemented, it currently also requires a PrecomputedMetadata instance and CacheService instance to correctly treat path joining in the cloud and on the local filesytem and also to make caching easy to implement. The `ShardReader` class could have those two things stripped out.
 
+Once created, data can be read from shards like so:
+
+```python
+reader = ShardReader(...)
+binary = reader.get_data(label)
+```
+
 As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat in the current implementation: if sharding is turned on or off, a new CloudVolume object must be created to properly construct certain accessor classes.
 
 ## Synthesizing a Shard File
