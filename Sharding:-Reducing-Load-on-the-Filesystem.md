@@ -27,7 +27,7 @@ In order to locate the file, you must know what kind of data you're looking for.
 
 Once you know which file the data is located in, it is necessary to know the number of "minishard bits" and "preshift bits" in order to extract the minishard number from the segment ID's hash. This allows you to read the correct byte range of the minishard index from the corresponding row of the fixed width index as in the figure above. You then read the minishard index, extract the byte range of the segment you care about, and read the data from there. Both the minishard index and the data themselves may be gzip compressed (other compressions schemes are possible, but not supported in Neuroglancer).
 
-As of this writing, CloudVolume implements this using the [ShardReader class](https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297). The `ShardReader` class is integrated into the sharded versions of accessors that have been implemented. As of this writing, sharded readers have been incorporated into Precomputed Images and Skeletons. We are designing support for [Graphene Meshes]().
+As of this writing, CloudVolume implements this using the [ShardReader class](https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297). [4] The `ShardReader` class is integrated into the sharded versions of accessors that have been implemented. As of this writing, sharded readers have been incorporated into Precomputed Images and Skeletons. We are designing support for [Graphene Meshes](https://github.com/seung-lab/cloud-volume/wiki/Graphene) [5].
 
 
 ## Synthesizing a Shard File
