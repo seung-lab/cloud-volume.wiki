@@ -31,7 +31,7 @@ Sharding meta information is located in the "sharding" key of the main info file
       "data_encoding": "raw" # gzip or raw
 },
 ```
-`preshift_bits` + `minishard_bits` + `shard_bits` <= 64
+Note that as the various bits point to different sections of a uint64, `preshift_bits` + `minishard_bits` + `shard_bits` <= 64  
 
 The json above can be used to synthesize a `ShardingSpecification`, which is a CloudVolume class necessary to locate and read shard  files, as follows:
 
@@ -40,7 +40,6 @@ from cloudvolume.datasource.precomputed.sharding import ShardingSpecification
 
 spec = ShardingSpecification.from_dict(info['sharding'])
 ```
-
 
 ## Reading a Shard File
 
@@ -55,8 +54,7 @@ Once you know which file the data is located in, it is necessary to know the num
 
 As of this writing, CloudVolume implements this using the [ShardReader class](https://github.com/seung-lab/cloud-volume/blob/ae6e2194c92ab205068fdd1372011d5973f4421f/cloudvolume/datasource/precomputed/sharding.py#L178-L297). [4] The `ShardReader` class is integrated into the sharded versions of accessors that have been implemented. As of this writing, sharded readers have been incorporated into Precomputed Images and Skeletons. We are designing support for [Graphene Meshes](https://github.com/seung-lab/cloud-volume/wiki/Graphene) [5].
 
-As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat: If change the sharding info in the 
-
+As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat in the current implementation: if sharding is turned on or off, a new CloudVolume object must be created to properly construct certain accessor classes.
 
 ## Synthesizing a Shard File
 
