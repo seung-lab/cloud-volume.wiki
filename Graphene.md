@@ -94,3 +94,14 @@ Bits Left: Number of bits remaining in a 64-bit integer for allocating to preshi
 In an interesting twist, it seems that a faster connection would result in even more efficient downloads than expected. The maximum size of the indices rises with connection speed, which enables the use of fewer shards, hence making more effective use of the cache.   
 
 Furthermore, the conflicting optimization goals in the above chart (increasing cache hits, reducing the size of the fixed and minishard indicies) and their dependence on image statistics and dataset boundaries makes it somewhat difficult to formulate a mechanical formula that can be applied to all datasets at this time. Instead, each dataset will require a hand tuned sharding strategy for now. We'll need to provide the per level sharding parameters in the graphene mesh info file.
+
+```
+"sharding": {
+   2: { ... sharding params ... },
+   3: { ... },
+   ...
+   N: { ... },
+}
+```
+
+
