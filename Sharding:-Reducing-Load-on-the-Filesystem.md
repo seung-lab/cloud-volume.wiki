@@ -12,6 +12,8 @@ The shard file format is a container for arbitrary files, but typically used for
 
 ![Figure 7. The sharded file format. Shard files are containers that concatenate  files including meshes, skeletons, and images while allowing for random access. Three HTTP requests are needed to retrieve data from a shard. First, a header index of predefined size that lists the byte ranges of mini-shard indicies is queried for the mini-shard that the data is contained in. Secondly, this mini-shard index is used to determine the byte range of the data for a given segment. Lastly, the data is loaded from that byte range.](https://user-images.githubusercontent.com/2517065/79049680-105cad80-7bf3-11ea-9fef-77eb5d40c25b.png)
 
+Image Credit: Oluwaseun Ogedengbe  
+
 See the [sharding specification](https://github.com/google/neuroglancer/blob/master/src/neuroglancer/datasource/precomputed/sharded.md) for implementation details.
 
 ## Reading a Shard File
