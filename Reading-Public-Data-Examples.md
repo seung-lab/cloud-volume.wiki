@@ -4,6 +4,8 @@ We'll use the dataset by Kasthuri et al for these examples. [Open Viewer](https:
 
 Kasthuri, Narayanan, et al. "Saturated reconstruction of a volume of neocortex." Cell 162.3 (2015): 648-661. ([link](https://www.sciencedirect.com/science/article/pii/S0092867415008247?via%3Dihub))
 
+You can find additional datasets at [The Open Connectome Project](https://neurodata.io/ocp/#data).
+
 ## Downloading EM Images
 
 Neuroglancer datasets are often accessed as `precomputed://protocol://bucket/dataset/layer`. To initialize a CloudVolume instance, we can omit the `precomputed://` part. In this example, we'll use the `gs://` protocol, which means it's on Google Cloud Storage, but `s3://` and other protocols are possible as well. For public datasets hosted on Google Cloud Storage, if you replace the `gs://` protocol with `https://storage.googleapis.com`, you'll be able to read them without an authentication token.  
