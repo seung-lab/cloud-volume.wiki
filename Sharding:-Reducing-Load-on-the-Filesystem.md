@@ -83,7 +83,7 @@ Synthesizing a shard file is more tricky than the more typical approach. In orde
 from cloudvolume.datasource.precomputed.sharding import ShardingSpecification
 
 spec = ShardingSpecification(...)
-binary = spec.synthesize_shard(labels, progress=True)
+binary = synthesize_shard_file(spec, labels, progress=True)
 ```
 
 ## Designing a ShardingSpecification
