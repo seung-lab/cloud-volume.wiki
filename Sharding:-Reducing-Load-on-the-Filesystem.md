@@ -79,7 +79,7 @@ As a naive user, in order to read a shard file, nothing special need be done. Ju
 
 Synthesizing a shard file is more tricky than the more typical approach. In order to create a shard file, you need to gather all the data needed for the file in one place. In the case of meshes and skeletons, this means that you need to find and retrieve all labels that hash to a particular value.  Once you have a set of data that belongs together, there's a CloudVolume function that will perform the synthesis for you:
 
-```
+```python
 from cloudvolume.datasource.precomputed.sharding import ShardingSpecification, synthesize_shard_file
 
 spec = ShardingSpecification(...)
