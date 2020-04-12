@@ -67,9 +67,24 @@ filepath, byte_start, num_bytes = reader.exists(label, return_byte_range=True)
 result_set = reader.exists(labels) # { label: res }, supports return_byte_range
 ```
 
+For a less artificial example, you can access a ShardReader instance via CloudVolume on a volume with sharded skeletons like so:
+
+```python
+cv.skeleton.reader
+```
+
 As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat in the current implementation: if sharding is turned on or off, a new CloudVolume object must be created to properly construct certain accessor classes.
 
 ## Synthesizing a Shard File
+
+Synthesizing a shard file is more tricky than the more typical approach. In order to create a shard file, you need to gather all the data needed for the file in one place. In the case of meshes and skeletons, this means that you need to find and retrieve all labels that hash to a particular value.  Once you have a set of data that belongs together, there's a CloudVolume function that will perform the synthesis for you:
+
+```
+from cloudvolume.datasource.precomputed.sharding import ShardingSpecification, synthesize_shard_file
+
+spec = ShardingSpecification(...)
+binary = synthesize_shard_file(spec, labels, progress=True)
+```
 
 ## Designing a ShardingSpecification
 
