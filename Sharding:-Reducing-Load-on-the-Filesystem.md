@@ -61,6 +61,10 @@ Once created, data can be read from shards like so:
 ```python
 reader = ShardReader(...)
 binary = reader.get_data(label)
+
+res = reader.exists(label) # returns filepath or None
+filepath, byte_start, num_bytes = reader.exists(label, return_byte_range=True)
+result_set = reader.exists(labels) # { label: res }, supports return_byte_range
 ```
 
 As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat in the current implementation: if sharding is turned on or off, a new CloudVolume object must be created to properly construct certain accessor classes.
