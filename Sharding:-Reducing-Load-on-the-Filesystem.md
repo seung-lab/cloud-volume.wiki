@@ -77,7 +77,7 @@ As a naive user, in order to read a shard file, nothing special need be done. Ju
 
 ## Synthesizing a Shard File
 
-Synthesizing a shard file is more tricky than the more typical approach. In order to create a shard file, you need to gather all the data needed for the file in one place. In the case of meshes and skeletons, this means that you need to find and retrieve all labels that hash to a particular value.  Once you have a set of data that belongs together, there's a CloudVolume function that will perform the synthesis for you:
+Synthesizing a shard file is more tricky than the more typical approach. All the data needed for the file must be gathered in one place. In the case of meshes and skeletons, this means all labels that hash to a particular value must be retrieved. Then, a CloudVolume function that will perform the synthesis:
 
 ```python
 from cloudvolume.datasource.precomputed.sharding import ShardingSpecification
@@ -87,6 +87,12 @@ binary = spec.synthesize_shard(labels, progress=True)
 ```
 
 ## Designing a ShardingSpecification
+
+- shard_bits: 2^shard_bits is the number of shards files. i.e. 0 is one shard file, and 2 is 4 files. If you have too few files, the minishard index will grow in size and make downloads slower. If you have too many files, it caching the shard index will be less effective.
+- minishard_bits: 2^minishard_bits is the number of minishards per file. Too few, and the minishard index read request will become large. Too many, and the size of the shard index will become large.
+- preshift_bits: Helps generate additional hash collisions by removing some of the lower significant bits from the uint64.
+- minishard_index_encoding: 'gzip' or 'raw'. What you use depends on your connection speed and the predicted size of the minishard index.
+- data_encoding: 'gzip' or 'raw', i.e. should the data itself be gzip compressed?
 
 ## References
 
