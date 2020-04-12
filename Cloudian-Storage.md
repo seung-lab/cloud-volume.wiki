@@ -1,4 +1,4 @@
-# use cloudian with command line 
+## Using CLI Tools
 - install boto3, awscli
 - setup the credentials in `~/.aws/credentials`
 ```
