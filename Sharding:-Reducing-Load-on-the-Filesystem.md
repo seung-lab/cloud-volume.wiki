@@ -65,6 +65,8 @@ binary = reader.get_data(label)
 res = reader.exists(label) # returns filepath or None
 filepath, byte_start, num_bytes = reader.exists(label, return_byte_range=True)
 result_set = reader.exists(labels) # { label: res }, supports return_byte_range
+
+filename = reader.get_filename(label) # helps locate shards
 ```
 
 For a less artificial example, you can access a ShardReader instance via CloudVolume on a volume with sharded skeletons like so:
