@@ -8,7 +8,9 @@ Image Credit: Sven Dorkenwald
 
 ## Levels
 
-The PyChunkGraph level is indicated, as above, by the first eight bits of the segment ID. The graph is assembled into a hierarchy of levels to make representing multiple resolutions of edits possible. Level numbering starts at 1 instead of 0 due to the PyChunkGraph's genesis in Julia.  
+The PyChunkGraph is an octree that tracks the spatial extent and time evolution of proofread neurons. The graph state at a given timepoint can be retrieved with a UNIX time stamp. The leaves of the graph (layer 2) are the atomic units in space that track the state of the segmentation contained therein. The higher levels of the graph represent edges between these atomic chunks and then edges between successively higher levels of the octree. A particular neuron label in space is particular to the level of the tree it comes from. The highest level of the octree represents fully agglomerated objects. 
+
+Each object label contains within it the layer it comes from. This is indicated, as above, by the first eight bits of the segment ID. The graph is assembled into a hierarchy of levels to make representing multiple resolutions of edits possible. Level numbering starts at 1 instead of 0 due to the PyChunkGraph's genesis in Julia.  
 
 Our largest two datasets have 10 and 12 levels respectively. 
 
