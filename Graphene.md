@@ -8,7 +8,7 @@ The Graphene format is backed by a service called the PyChunkGraph, an octree th
 
 Image Credit: Sven Dorkenwald
 
-The 8 bits in layer is mostly wasted unless we get to human brain scale. A label with the segid section zeroed is called a "chunk_id". X,Y, & Z together are called the "chunk_position". A uint64 containing only X,Y,Z shifted all the way to the right is called a "chunk_position_number".
+The 8 bits in layer is mostly wasted unless we get to human brain scale. A label with the segid section zeroed is called a "chunk_id". X,Y, & Z together are called the "chunk_position". A uint64 containing only X,Y,Z shifted all the way to the right is called a "chunk_position_number". The segid field may contain hidden counters inside it.
 
 ## Levels
 
