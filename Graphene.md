@@ -8,6 +8,8 @@ The Graphene format is backed by a service called the PyChunkGraph, an octree th
 
 Image Credit: Sven Dorkenwald
 
+The 8 bits in layer is mostly wasted unless we get to human brain scale. A label with the segid section zeroed is called a "chunk_id". X,Y, & Z together are called the "chunk_position". A uint64 containing only X,Y,Z shifted all the way to the right is called a "chunk_position_number".
+
 ## Levels
 
 Each object label contains within it the layer it comes from. This is indicated, as above, by the first eight bits of the segment ID. The graph is assembled into a hierarchy of levels to make representing multiple resolutions of edits possible. Level numbering starts at 1 instead of 0 due to the PyChunkGraph's genesis in Julia.  
