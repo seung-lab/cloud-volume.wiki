@@ -70,10 +70,12 @@ filename = reader.get_filename(label) # helps locate shards
 labels = reader.list_labels(reader.get_filename(label)) # list all labels in shard
 ```
 
-For a less artificial example, you can access a ShardReader instance via CloudVolume on a volume with sharded skeletons like so:
+For a less artificial example, you can access a ShardReader instance via CloudVolume on a volume with sharded skeletons and reset cache sizes from defaults like so:
 
 ```python
 cv.skeleton.reader
+cv.skeleton.reader.shard_index_cache.resize(N) # default 512
+cv.skeleton.reader.minishard_index_cache.resize(N) # default 128
 ```
 
 As a naive user, in order to read a shard file, nothing special need be done. Just use the download functions normally. However, there is a caveat in the current implementation: if sharding is turned on or off, a new CloudVolume object must be created to properly construct certain accessor classes.
