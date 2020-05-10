@@ -104,8 +104,6 @@ Level	Labels		S. Bits	MS.Bits	MS kiB	Idx kiB	Shard MiB	%Cached	Bits Left (64 all
 11	1663041536	9	11	37.17	4	1765.04		0.2%	44	
 12	6652166144	11	11	37.17	4	1765.04		0.0%	42	
 
-
-
 Key:
 Labels: The number of individual labels in a given chunk.
 S. Bits: 2^sbits = the number of shards per a chunk.
