@@ -111,6 +111,7 @@ MS. Bits: 2^msbits = the number of minishards in each shard
 MS kib: The estimated size of a minishard in kibibytes 
 Idx. Kib: The size of the fixed index that must be read first (and is cachable).
 %Cached: The chance that the second request of a random label in the chunk would encounter a cached fixed index, avoiding a request.
+Shard MiB: Estimated size of the resulting shard file in Mebibytes.  
 Bits Left: Number of bits remaining in a 64-bit integer for allocating to preshift bits, shard bits, and minishard bits.
 ```
 
