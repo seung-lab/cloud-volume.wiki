@@ -72,6 +72,8 @@ If ping is 12 msec, then 36 msec of RTT is built into the request. This leaves 1
 In order to keep the size of minishard indicies to a reasonable size, we will need to progressively increase the number of shards and the number of minishards as the levels of the chunk graph are ascended. Since it makes sense to treat each L2 chunk as a single shard, we start at 0 shard bits. Given an L2 test region for fly, it seems that a 256x256x512 area contained ~6k labels. With a fan out of 2^3 per a chunk level, and Z getting truncated at 7062 slices, I attempted to balance the caching chance with download size in the below chart.
 
 ```
+FLY
+
 Based on the number of labels in a 256x256x512 L2 chunk, Fan Out = 2, and truncation in Z at 7062 slices.
 
 Level	    Labels	S. Bits	MS.Bits	MS. kiB	Idx kiB	%Cached Bits Left (64 allotted)	
@@ -84,6 +86,25 @@ Level	    Labels	S. Bits	MS.Bits	MS. kiB	Idx kiB	%Cached Bits Left (64 allotted)
 8	 396361728	8	11	17.72	4	0.4%	45	
 9	1585446912	10	10	35.44	2	0.1%	44	
 10	6341787648	10	12	35.44	8	0.1%	42	
+
+MINNIE
+
+Based on the number of labels in a 256x256x512 L2 chunk, Fan Out = 2, and truncation in Z at ~16k slices.
+
+Level	Labels		S. Bits	MS.Bits	MS kiB	Idx kiB	Shard MiB	%Cached	Bits Left (64 allotted)	
+2	793		0	1	9.29	0.004	0.43		100.0%	63	
+3	6344		0	3	18.59	0.016	3.45		100.0%	61	
+4	50752		0	6	18.59	0.125	27.58		100.0%	58	
+5	406016		0	8	37.17	0.5	220.63		100.0%	56	
+6	1624064		0	10	37.17	2	882.52		100.0%	54	Z starts being truncated here
+7	6496256		2	10	37.17	2	882.52		25.0%	52	
+8	25985024	3	11	37.17	4	1765.04		12.5%	50	
+9	103940096	5	11	37.17	4	1765.04		3.1%	48	
+10	415760384	7	11	37.17	4	1765.04		0.8%	46	
+11	1663041536	9	11	37.17	4	1765.04		0.2%	44	
+12	6652166144	11	11	37.17	4	1765.04		0.0%	42	
+
+
 
 Key:
 Labels: The number of individual labels in a given chunk.
