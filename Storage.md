@@ -1,3 +1,5 @@
+*Check out [CloudFiles](https://github.com/seung-lab/cloud-files), a more polished version of Storage!*
+
 ```python
 # Standard Threading
 
