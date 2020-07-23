@@ -9,7 +9,9 @@ cv.download(..., agglomerate=True, stop_layer=None, timestamp=unix timestamp)
 cv.agglomerate = True # change default download agglomerate mode to True
 cv[:] # controlled by cv.agglomerate
 
-cv.mesh.get(..., bypass=True/False) # bypass skips using the graph server and tried to find the right meshes by guessing
+# skips using the graph server and tries to find 
+# the right meshes by guessing
+cv.mesh.get(..., bypass=True/False) 
 ```
 
 ## 64-bit Label Structure 
