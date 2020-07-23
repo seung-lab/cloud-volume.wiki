@@ -2,6 +2,16 @@ Graphene is a format (`graphene://`) used by CloudVolume and our custom version 
 
 The Graphene format is backed by a service called the PyChunkGraph, an octree that tracks the spatial extent and time evolution of proofread neurons. The graph state at a given timepoint can be retrieved with a UNIX time stamp. The leaves of the graph (Layer 1) are the atomic units in space that track the initial state of the segmentation contained therein. The graph within each chunk consists of labels and edges between labels indicating that they are connected. Layer 2 of the graph tracks the proofread state of the atomic chunk. Proofreading operations consist of adding and subtracting edges from the graph, which translates in concrete terms to joining and splitting off pieces of neuron respectively. The higher levels of the graph represent edges between these atomic chunks and then edges between successively higher levels of the octree. A particular neuron label in space is particular to the level of the tree it comes from. The highest level of the octree represents fully agglomerated objects. 
 
+## Graphene Specific CloudVolume Methods
+
+```python
+cv.download(..., agglomerate=True, stop_layer=None, timestamp=unix timestamp) 
+cv.agglomerate = True # change default download agglomerate mode to True
+cv[:] # controlled by cv.agglomerate
+
+cv.mesh.get(..., bypass=True/False) # bypass skips using the graph server and tried to find the right meshes by guessing
+```
+
 ## 64-bit Label Structure 
 
 ![](https://user-images.githubusercontent.com/2517065/77118406-7dbd5a00-6a0a-11ea-96bb-003b83beb866.png)
