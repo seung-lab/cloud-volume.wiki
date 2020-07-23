@@ -107,7 +107,7 @@ There are many ways to create skeletons, but there are a few libraries in partic
 There are also other libraries (usually) by other members of the connectomics community. However, please direct your queries to their authors.
 
 - [ImageProcessing](https://github.com/funkey/imageprocessing) (C++) - TEASAR on binary image volumes 
-- [Skeletor](https://github.com/schlegelp/skeletor) (Python) - Skeletonization by laplacian mesh contraction by Philipp Schegel.
+- [Skeletor](https://github.com/schlegelp/skeletor) (Python) - Skeletonization by laplacian mesh contraction by Philipp Schlegel.
 - [Skeletor](https://github.com/constantinpape/skeletor) (Python) - Wrapper around a voxel thinning algorithm (and potentially others) by Constantin Pape.
 
 # References
