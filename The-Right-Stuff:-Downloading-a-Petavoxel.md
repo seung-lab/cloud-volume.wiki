@@ -1,4 +1,4 @@
-Working with petavoxel datasets requires careful consideration of your finances, time, equipment, and patience. The below charts may help focus your efforts and attention. Bandwidth costs can become substantial too, though providers offer discount packages of varying utility. Note that these numbers may not be reachable due to processor time spent in decompression.
+Working with petavoxel datasets requires careful consideration of your finances, time, equipment, and patience. The below charts may help focus your efforts and attention. Bandwidth costs can become substantial, though providers offer discount packages of varying utility. Note that these numbers may not be reachable due to processor time spent in decompression.
 
 <img src="https://user-images.githubusercontent.com/2517065/93516085-84fcec00-f8f7-11ea-8225-67c42406df8b.png" alt="Table 1. Days to Download 1 Petabyte" width=768 /><br>
 
