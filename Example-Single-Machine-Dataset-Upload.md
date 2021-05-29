@@ -15,7 +15,7 @@ import os
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from PIL import Image
+import tifffile 
 
 from cloudvolume import CloudVolume
 from cloudvolume.lib import mkdir, touch
@@ -51,12 +51,10 @@ to_upload.sort()
 def process(z):
 	img_name = 'brain_%06d.tif' % z
 	print('Processing ', img_name)
-	image = Image.open(os.path.join(direct, img_name))
-	width, height = image.size
-	array = np.array(list( image.getdata() ), dtype=np.uint16, order='F')
-	array = array.reshape((1, height, width)).T
-	vol[:,:, z] = array
-	image.close()
+        image = tifffile.imread(os.path.join(direct, img_name))
+        image = np.swapaxes(image, 0, 1)
+        image = image[..., np.newaxis]
+	vol[:,:, z] = image
 	touch(os.path.join(progress_dir, str(z)))
 
 with ProcessPoolExecutor(max_workers=8) as executor:
