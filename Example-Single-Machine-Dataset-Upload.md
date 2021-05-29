@@ -61,9 +61,9 @@ with ProcessPoolExecutor(max_workers=8) as executor:
     executor.map(process, to_upload)
 ```
 
-### For RGB Data
+### RGB Data
 
-To work with RGB data, set `num_channels=3` and make sure that `RGB` is the last axis on the image array.
+To work with RGB data, set `num_channels=3`, set `data_type="uint8"`, and make sure that `RGB` is the last axis on the image array.
 
 To view an RGB image in neuroglancer, paste this code into the rendering box.
 
