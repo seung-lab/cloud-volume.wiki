@@ -60,3 +60,20 @@ def process(z):
 with ProcessPoolExecutor(max_workers=8) as executor:
     executor.map(process, to_upload)
 ```
+
+### For RGB Data
+
+To work with RGB data, set `num_channels=3` and make sure that `RGB` is the last axis on the image array.
+
+To view an RGB image in neuroglancer, paste this code into the rendering box.
+
+```cpp
+void main() {
+  vec3 data = vec3(toNormalized(getDataValue(0)), toNormalized(getDataValue(1)), toNormalized(getDataValue(2)));
+  emitRGB(data);
+}
+```
+
+
+
+
