@@ -16,10 +16,10 @@ import igenous.task_creation.image
 cv = CloudVolume(...)
 
 cv.info[mip]["sharding"] = igneous.task_creation.image.create_sharded_image_info(  
-  dataset_size: ShapeType,
-  chunk_size: ShapeType,
-  encoding: str,
-  dtype: Any,
+  dataset_size: ShapeType, # e.g. (1000,1000,100)
+  chunk_size: ShapeType, # e.g. (128,128,64)
+  encoding: str, # 'raw' or 'gzip'
+  dtype: Any, # e.g. np.uint8, 'uint8', 8
   uncompressed_shard_bytesize: int = MEMORY_TARGET, 
   max_shard_index_bytes: int = 8192, # 2^13
   max_minishard_index_bytes: int = 40000,
@@ -28,6 +28,15 @@ cv.info[mip]["sharding"] = igneous.task_creation.image.create_sharded_image_info
 cv.commit_info()
 ```
 
+You can then compute the corresponding shard shape:
+
+```python
+import igneous.shards
+
+cv = CloudVolume(...)
+spec_dict = cv.scale["sharding"]
+shape = igneous.shards.image_shard_shape_from_spec(spec_dict, cv.volume_size, cv.chunk_size)
+```
 
 
 
