@@ -1,4 +1,4 @@
-*Check out [CloudFiles](https://github.com/seung-lab/cloud-files), a more polished version of Storage!*
+*Check out [CloudFiles](https://github.com/seung-lab/cloud-files), a more polished version of Storage! Storage is now deprecated and will be removed in the future.*
 
 ```python
 # Standard Threading
