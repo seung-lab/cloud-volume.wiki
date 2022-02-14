@@ -42,7 +42,7 @@ shape = igneous.shards.image_shard_shape_from_spec(spec_dict, cv.volume_size, cv
 
 ## Performing the Upload
 
-Once you know what shape you need, you'll need to read in an image block the size of your shape. The RAM required should be within a factor of 2 of the size you specified for the `uncompressed_shard_bytesize`. Create this image as a 3d numpy array (you might need to add a fourth channel of dimension 1).
+Once you know what shape you need, you'll need to read in an image block the size of your shape. The RAM required should be within a factor of 2 of the size you specified for the `uncompressed_shard_bytesize` to allocate the array. You'll need to maintain the array and the shard in memory at the same time so you mean need another factor of 2 or 3. Create this image as a 3d numpy array (you might need to add a fourth channel of dimension 1).
 
 Once the array is assembled, feed it into CloudVolume like so:
 
