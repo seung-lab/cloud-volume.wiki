@@ -16,6 +16,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 
 ## Advanced Topics
 
+- [Uploading an Sharded Image from Scratch](https://github.com/seung-lab/cloud-volume/wiki/Creating-a-Sharded-Image-from-Scratch)
 - [Storage](https://github.com/seung-lab/cloud-volume/wiki/Storage)
 - [Vec, Bbox, & More](https://github.com/seung-lab/cloud-volume/wiki/Vec,-Bbox,-&-More)
 - [Non-Aligned Writes](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Non-Aligned-Writes)
