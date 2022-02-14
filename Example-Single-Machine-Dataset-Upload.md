@@ -74,6 +74,9 @@ void main() {
 }
 ```
 
+### Sharded Images
 
+Sharded images compact many files into a single randomly accessible file to reduce strain on the filesystem. You probably only need to worry about them once your data is in the multi-teravoxel range. To upload a sharded image, you have two options.
 
-
+1. Upload the original image and use [`igneous xfer --sharded`](https://github.com/seung-lab/igneous#cli-transfer) to create a new sharded image. Then you delete the original upload.
+2. Follow the instructions in [Creating a Sharded Image from Scratch](https://github.com/seung-lab/cloud-volume/wiki/Creating-a-Sharded-Image-from-Scratch)
