@@ -8,7 +8,9 @@ The sharded format works by packing many smaller chunk files into one big file t
 
 In order to pick a size, you'll need to specify three parameters for a sharded format `info` file. The `shard_bits`, `minishard_bits`, and `preshift_bits` control how the shard container is constructed and how individual chunks are assigned to the shard. Fortunately, you won't need to think too hard as algorithms for picking these parameters and generating an `info` file are embedded in [`igneous`](). At the time I wrote them, they made sense in Igneous, but now that I'm writing this article, they should probably be moved to CloudVolume to make this process easier.
 
-The below code should be filled out with your dataset's parameters. The biggest choice you likely have to make is the `uncompressed_shard_bytesize`, which by default is set to 3.5 GB. Some reasonable guesses are provided for other aspects. The `max_shard_index_bytes` controls the size of the first level index which is of fixed size for all shards. The `max_labels_per_minishard` and `max_minishard_index_bytes` provide constraints for the second level of the index. It's important to strike a good balance of index sizes so that the indices can be cached for performance while avoiding large initial downloads. 
+The below code should be filled out with your dataset's parameters. The biggest choice you likely have to make is the `uncompressed_shard_bytesize`, which by default is set to 3.5 GB. Some reasonable guesses are provided for other aspects. The `max_shard_index_bytes` controls the size of the first level index which is of fixed size for all shards. The `max_labels_per_minishard` and `max_minishard_index_bytes` provide constraints for the second level of the index. It's important to strike a good balance of index sizes so that the indices can be cached for performance while avoiding large initial downloads. The memory limits are soft limits, so the shard sizes on paper may be up to a factor of two larger than specified.
+
+If compression is enabled, the shard should be much smaller than the uncompressed image in memory. Make sure to set the encoding to "raw" if your files are already fully compressed file such as "jpeg".
 
 ```python
 import igenous.task_creation.image
@@ -38,14 +40,27 @@ spec_dict = cv.scale["sharding"]
 shape = igneous.shards.image_shard_shape_from_spec(spec_dict, cv.volume_size, cv.chunk_size)
 ```
 
+## Performing the Upload
 
+Once you know what shape you need, you'll need to read in an image block the size of your shape. The RAM required should be within a factor of 2 of the size you specified for the `uncompressed_shard_bytesize`. Create this image as a 3d numpy array (you might need to add a fourth channel of dimension 1).
 
+Once the array is assembled, feed it into CloudVolume like so:
 
+```python
+from cloudfiles import CloudFiles
 
+img = ....
+cv = CloudVolume(..., mip=mip) # presumably 
+(filename, shard) = dst_vol.image.make_shard(
+  img, dst_bbox, mip, progress=False
+)
+del img
 
+basepath = cv.meta.join(cv.cloudpath, cv.key)
+CloudFiles(basepath).put(filename, shard)
+```
 
-
-
+Now you should be able to view that chunk in Neuroglancer.
 
 
 
