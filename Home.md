@@ -10,6 +10,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Setting up Google Cloud Storage](https://github.com/seung-lab/cloud-volume/wiki/Setting-up-Google-Cloud-Storage)
 - [Setting up Amazon S3](https://github.com/seung-lab/cloud-volume/wiki/Setting-up-Amazon-S3)
 - [Example Single Machine Dataset Upload](https://github.com/seung-lab/cloud-volume/wiki/Example-Single-Machine-Dataset-Upload)
+- [Compression Choices](https://github.com/seung-lab/cloud-volume/wiki/Compression-Choices)
 - [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
 - [μViewer](https://github.com/seung-lab/cloud-volume/wiki/%CE%BCViewer)
 - [The Right Stuff: Downloading a Petavoxel](https://github.com/seung-lab/cloud-volume/wiki/The-Right-Stuff:-Downloading-a-Petavoxel)
