@@ -1,10 +1,8 @@
 ## How to Use
 
-In your Neuroglancer info file, set the "encoding" field for a given mip level to `"fpzip"` to use the raw fpzip compression algorithm or to `"kempressed"` to use Kempression. Unfortunately, these codecs are only supported by CloudVolume at the moment. Neuroglancer support is forthcoming.   
+In your Neuroglancer info file, set the "encoding" field for a given mip level to `"fpzip"` to use the raw fpzip compression algorithm or to `"kempressed"` to use Kempression. Unfortunately, these codecs are only supported by CloudVolume at the moment. 
 
-You must run `pip install numpy` prior to installing CloudVolume to enable the fpzip shared library's compilation.
-
-_The fpzip extension requires Python 3._
+Offical Neuroglancer support is forthcoming, but you can visualize `fpzip` and `kempressed` encodings using this Neuroglancer branch: https://github.com/william-silversmith/neuroglancer/tree/wms_fpzip
 
 ### Example `info` File:
 
