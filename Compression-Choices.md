@@ -33,7 +33,7 @@ Choices: `raw`, `raw+gz`, `raw+br`, [`fpzip`](https://github.com/seung-lab/fpzip
 
 - Use `kempressed` for best compression.
 - Note that the official Neuroglancer client cannot display `fpzip` or `kempressed`, so you'll have to use `raw+X` if that's a requirement. 
-- The Seung Lab Neuroglancer fork can visualize `fpzip` and `kempressed`: https://github.com/seung-lab/neuroglancer/tree/wms_fpzip 
+- The Seung Lab Neuroglancer fork can visualize `fpzip` and `kempressed`: https://github.com/william-silversmith/neuroglancer/tree/wms_fpzip
 
 ### Alignment Vectors
 
@@ -43,7 +43,7 @@ Choices: `raw`, `raw+gzip`, `raw+br`, [`fpzip`](https://github.com/seung-lab/fpz
 
 - The current best choice is to use `raw+br`
 - `zfpc` is an experimental lossy compression choice that will likely be the go-to option in the future. Don't pick it for now unless you are in communication with Will Silversmith. It is not visualizable in Neuroglancer yet.
-- The Seung Lab Neuroglancer fork can visualize `fpzip`: https://github.com/seung-lab/neuroglancer/tree/wms_fpzip 
+- The Seung Lab Neuroglancer fork can visualize `fpzip`: https://github.com/william-silversmith/neuroglancer/tree/wms_fpzip
 
 
 
