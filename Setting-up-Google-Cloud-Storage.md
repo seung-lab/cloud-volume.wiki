@@ -118,6 +118,7 @@ You can also use this sample script that automates some of the steps.
 
 BUCKET=$1
 CORS=$(echo /tmp/cors-$(date +"%s").json)
+USER=my-service-account@my-project.iam.gserviceaccount.com
 
 echo "Setting up $BUCKET"
 
@@ -131,6 +132,7 @@ echo "[
 ]" >> $CORS
 gsutil cors set $CORS $BUCKET
 gsutil iam ch allUsers:objectViewer $BUCKET
+gsutil iam ch serviceAccount:$USER:objectAdmin serviceAccount:$USER:legacyBucketReader $BUCKET
 rm $CORS
 ```
 
