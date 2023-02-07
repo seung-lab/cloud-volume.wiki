@@ -107,6 +107,29 @@ To visualize it using neuroglancer, you need to make it public:
 gsutil iam ch allUsers:objectViewer gs://your-bucket
 ```
 
+You can also use this sample script that automates some of the steps.
+
+```bash
+#!/bin/bash
+
+BUCKET=$1
+
+echo "Setting up $BUCKET"
+
+echo "[
+    {
+      \"origin\": [\"*\"],
+      \"responseHeader\": [\"Content-Type\", \"Range\"],
+      \"method\": [\"GET\", \"HEAD\"],
+      \"maxAgeSeconds\": 3600
+    }
+]" >> /tmp/cors.json
+gsutil cors set cors.json $BUCKET
+gsutil iam ch allUsers:objectViewer $BUCKET
+rm /tmp/cors.json
+```
+
+
 # Ingesting Data   
 
 Now you're ready to ingest some data! The CloudVolume library this tutorial is attached to can do that for you. It accepts numpy arrays and uploads them to the cloud. Follow the [README.md](https://github.com/seung-lab/cloud-volume/blob/master/README.md) on the front page to learn how to do this.  
