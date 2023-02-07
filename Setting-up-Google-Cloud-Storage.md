@@ -110,9 +110,14 @@ gsutil iam ch allUsers:objectViewer gs://your-bucket
 You can also use this sample script that automates some of the steps.
 
 ```bash
+./setup_bucket.sh gs://bucket_name
+```
+
+```bash
 #!/bin/bash
 
 BUCKET=$1
+CORS=$(echo /tmp/cors-$(date +"%s").json)
 
 echo "Setting up $BUCKET"
 
@@ -123,10 +128,10 @@ echo "[
       \"method\": [\"GET\", \"HEAD\"],
       \"maxAgeSeconds\": 3600
     }
-]" >> /tmp/cors.json
-gsutil cors set cors.json $BUCKET
+]" >> $CORS
+gsutil cors set $CORS $BUCKET
 gsutil iam ch allUsers:objectViewer $BUCKET
-rm /tmp/cors.json
+rm $CORS
 ```
 
 
