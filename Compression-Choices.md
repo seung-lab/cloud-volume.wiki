@@ -6,7 +6,7 @@ Some encodings can be layered with a second stage bitstream compression. We supp
 
 Generally grayscale 8 or 16 bit electron or light microscopy images.
 
-Choices: `raw`, `raw+gzip`, `raw+br`, `png`, `jpeg`
+Choices: `raw`, `raw+gzip`, `raw+br`, [`png`](https://github.com/seung-lab/pyspng-seunglab), `jpeg`
 
 - If you can tolerate lossy compression, jpeg will be very fast and give the best compression. 
 - PNG will give the best lossless compression by about 25% but at the expense of speed.
@@ -46,7 +46,7 @@ Choices: `raw`, `raw+gzip`, `raw+br`, [`fpzip`](https://github.com/seung-lab/fpz
 
 ### Visualizing Experimental Codecs
 
-Experimental Codecs: `fpzip`, `kempressed`, `crackle`, and `zfpc`
+Experimental Codecs: [`fpzip`](https://github.com/seung-lab/fpzip), [`kempressed`](https://github.com/seung-lab/fpzip), [`crackle`](https://github.com/seung-lab/crackle), and [`zfpc`](https://github.com/seung-lab/zfpc)
 
 These codecs are not integrated into mainline Neuroglancer. However, you can visualize them using a Neuroglancer fork.
 
