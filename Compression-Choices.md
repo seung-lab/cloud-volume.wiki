@@ -18,12 +18,13 @@ Choices: `raw`, `raw+gzip`, `raw+br`, `png`, `jpeg`
 
 These are usually uint32 or uint64 densely labeled data.
 
-Choices: `raw`, [`compressed_segmentation`](https://github.com/seung-lab/compressedseg/) (`cseg`), [`compresso`](https://github.com/seung-lab/compresso) (all +`gzip` or +`br`)
+Choices: `raw`, [`compressed_segmentation`](https://github.com/seung-lab/compressedseg/) (`cseg`), [`compresso`](https://github.com/seung-lab/compresso) (all +`gzip` or +`br`), [`crackle`](https://github.com/seung-lab/crackle)
 
-- For smooth segmentation, generally go with `compresso+br` for the best compression ratio and almost top performance.
+- For smooth segmentation, generally go with `compresso+br` for the best compression ratio and almost top performance. `crackle+br` gives superior compression to compresso, but somewhat worse performance and is experimental.
 - For noisy segmentation, go with `cseg+br` for the best compression and top performance.
+- If you use crackle, please communicate with Will Silversmith.
 
-Compresso and cseg are both codecs designed for connectomics data. Compresso is a novel high compression codec.
+Compresso, crackle, and cseg are codecs designed for connectomics data. Crackle and compresso are novel high compression codecs.
 
 ### Voxel-Wise Affinities 
 
@@ -43,7 +44,16 @@ Choices: `raw`, `raw+gzip`, `raw+br`, [`fpzip`](https://github.com/seung-lab/fpz
 
 - The current best choice is to use `raw+br`
 - `zfpc` is an experimental lossy compression choice that will likely be the go-to option in the future. Don't pick it for now unless you are in communication with Will Silversmith. It is not visualizable in Neuroglancer yet.
-- The Seung Lab Neuroglancer fork can visualize `fpzip`: https://github.com/william-silversmith/neuroglancer/tree/wms_fpzip
+
+### Visualizing Experimental Codecs
+
+Experimental Codecs: `fpzip`, `kempressed`, `crackle`, and `zfpc`
+
+These codecs are not integrated into mainline Neuroglancer. However, you can visualize them using a Neuroglancer fork.
+
+- Live Neuroglancer Link: https://allcodecs-dot-neuromancer-seung-import.appspot.com/
+- Github Link: https://github.com/william-silversmith/neuroglancer/tree/wms_combined_codecs
+
 
 
 
