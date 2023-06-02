@@ -30,3 +30,10 @@ You can disable ROIs for a CloudVolume instance by doing the following:
 ```python
 cv.meta.rois = None
 ```
+
+You can use the ROIs to determine if a point or `Bbox` is located in the active region.
+
+```python
+if cv.meta.overlaps_roi(pt_or_bbox, mip=0):
+   print("inside ROI")
+```
