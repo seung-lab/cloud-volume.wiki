@@ -24,3 +24,9 @@ If ROIs are not specified, CloudVolume will fetch the empty chunks as usual. You
 ```bash
 igneous image roi $PATH
 ```
+
+You can disable ROIs for a CloudVolume instance by doing the following:
+
+```python
+cv.meta.rois = None
+```
