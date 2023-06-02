@@ -27,6 +27,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Skeletons](https://github.com/seung-lab/cloud-volume/wiki/Advanced-Topic:-Skeletons)
 - [Sharding: Reducing Load on the Filesystem](https://github.com/seung-lab/cloud-volume/wiki/Sharding:-Reducing-Load-on-the-Filesystem)
 - [Graphene: Format for Large Scale Proofreading](https://github.com/seung-lab/cloud-volume/wiki/Graphene)
+- [Tissue ROI Detection](https://github.com/seung-lab/cloud-volume/wiki/Tissue-ROI-Detection)
 
 ## Galaxy Brain Topics  
 
