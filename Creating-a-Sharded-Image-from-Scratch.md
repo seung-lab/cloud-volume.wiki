@@ -17,7 +17,7 @@ import igenous.task_creation.image
 
 cv = CloudVolume(...)
 
-cv.info[mip]["sharding"] = igneous.task_creation.image.create_sharded_image_info(  
+cv.info["scales"][mip]["sharding"] = igneous.task_creation.image.create_sharded_image_info(  
   dataset_size: ShapeType, # e.g. (1000,1000,100)
   chunk_size: ShapeType, # e.g. (128,128,64)
   encoding: str, # 'raw' or 'gzip'
