@@ -1,5 +1,7 @@
 # Volumetric Images
 
+*µViewer has migrated to its own repo: [microviewer](https://github.com/seung-lab/microviewer/)!*
+
 ```python3
 from cloudvolume import CloudVolume, view, hyperview
 
