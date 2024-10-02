@@ -14,6 +14,7 @@ Every skill you learn here will help bring us all closer to the day when you can
 - [Provenance Files](https://github.com/seung-lab/cloud-volume/wiki/Provenance-Files)
 - [μViewer](https://github.com/seung-lab/cloud-volume/wiki/%CE%BCViewer)
 - [The Right Stuff: Downloading a Petavoxel](https://github.com/seung-lab/cloud-volume/wiki/The-Right-Stuff:-Downloading-a-Petavoxel)
+- [Performance Guide FAQ](https://github.com/seung-lab/cloud-volume/wiki/Performance-Guide-FAQ) (work in progress)
 
 ## Advanced Topics
 
