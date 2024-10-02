@@ -1,5 +1,3 @@
-# Performance Guide FAQ
-
 CloudVolume has a variety of different subsystems and use cases, each of which may have particular optimizations for performing them at scale. This article makes an attempt to describe how to use CloudVolume optimally by use case.
 
 ## Downloading a Set of Single Voxels
