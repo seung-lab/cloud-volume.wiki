@@ -20,11 +20,13 @@ These are usually uint32 or uint64 densely labeled data.
 
 Choices: `raw`, [`compressed_segmentation`](https://github.com/seung-lab/compressedseg/) (`cseg`), [`compresso`](https://github.com/seung-lab/compresso), [`crackle`](https://github.com/seung-lab/crackle) (all +`gzip` or +`br`)
 
-- For smooth segmentation, generally go with `compresso+br` for the best compression ratio and almost top performance. `crackle+br` gives superior compression and performance to compresso, but is experimental.
+- `cseg` will generally give the best neuroglancer rendering performance as it's the native representation. Other formats are decoded to raw then reencoded as `cseg`.
+- For smooth segmentation, generally go with `compresso+br` for the best compression ratio and almost top performance. `crackle+br` gives superior compression and performance to `compresso`, but is experimental.
+- `crackle` (without gzip/br) 
 - For noisy segmentation, go with `cseg+br` for the best compression and top performance.
 - If you use crackle, please communicate with Will Silversmith.
 
-Compresso, crackle, and cseg are codecs designed for connectomics data. Crackle and compresso are novel high compression codecs.
+`compresso`, `crackle`, and `cseg` are codecs designed for connectomics data. Crackle and compresso are novel high compression codecs.
 
 ### Voxel-Wise Affinities 
 
