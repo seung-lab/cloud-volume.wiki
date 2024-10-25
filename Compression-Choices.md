@@ -6,13 +6,14 @@ Some encodings can be layered with a second stage bitstream compression. We supp
 
 Generally grayscale 8 or 16 bit electron or light microscopy images.
 
-Choices: `raw`, `raw+gzip`, `raw+br`, [`png`](https://github.com/seung-lab/pyspng-seunglab), `jpeg`
+Choices: `raw`, `raw+gzip`, `raw+br`, [`png`](https://github.com/seung-lab/pyspng-seunglab), `jpeg`, `jxl`
 
-- If you can tolerate lossy compression, jpeg will be very fast and give the best compression. 
-- PNG will give the best lossless compression by about 25% but at the expense of speed.
+- If you can tolerate lossy compression, jpeg will be very fast and gives good compression. 
+- `jxl` (JPEG XL) gives good performance with both lossy and lossless options. It can generally compress about 2x as much as jpeg for similar quality. Lossless compression can be better than `png`. Results and performance can be tuned with `quality` and `effort` parameters.
+- `png` is slow, but will give better lossless compression by about 25% compared with `raw+gzip`.
 - `raw+gzip` and `raw+br` have slightly different performance profiles but will give similar compression at the default settings.
-- raw means uncompressed. Very fast on SSD, not so much on remote networks. Untenable for large datasets.
-- jpeg does not support 16-bit images (it technically does, but requires special recompilation of the library so no).
+- `raw` means uncompressed. Very fast on SSD, not so much on remote networks. Untenable for large datasets.
+- `jpeg` does not support 16-bit images (it technically does, but requires special recompilation of the library so no).
 
 ### Segmentation
 
