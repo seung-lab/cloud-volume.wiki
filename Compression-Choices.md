@@ -9,7 +9,7 @@ Generally grayscale 8 or 16 bit electron or light microscopy images.
 Choices: `raw`, `raw+gzip`, `raw+br`, [`png`](https://github.com/seung-lab/pyspng-seunglab), `jpeg`, `jxl`
 
 - If you can tolerate lossy compression, jpeg will be very fast and gives good compression. 
-- `jxl` (JPEG XL) gives good performance with both lossy and lossless options. It can generally compress about 2x as much as jpeg for similar quality. Lossless compression can be better than `png`. Results and performance can be tuned with `quality` and `effort` parameters.
+- `jxl` (JPEG XL) gives good performance with both lossy and lossless options. It can generally compress about 2x as much as jpeg for similar quality. Lossless compression can be better than `png` and done faster. Results and performance can be tuned with `quality` and `effort` parameters. Not yet integrated into mainline Neuroglancer.
 - `png` is slow, but will give better lossless compression by about 25% compared with `raw+gzip`.
 - `raw+gzip` and `raw+br` have slightly different performance profiles but will give similar compression at the default settings.
 - `raw` means uncompressed. Very fast on SSD, not so much on remote networks. Untenable for large datasets.
