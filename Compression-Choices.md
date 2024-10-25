@@ -20,7 +20,7 @@ These are usually uint32 or uint64 densely labeled data.
 
 Choices: `raw`, [`compressed_segmentation`](https://github.com/seung-lab/compressedseg/) (`cseg`), [`compresso`](https://github.com/seung-lab/compresso), [`crackle`](https://github.com/seung-lab/crackle) (all +`gzip` or +`br`)
 
-- `cseg` will generally give the best neuroglancer rendering performance as it's the native representation. Other formats are decoded to raw then reencoded as `cseg`.
+- `compressed_segmentation` will generally give the best neuroglancer rendering performance as it's the native representation. Other formats are decoded to `raw` then reencoded as `compressed_segmentation` in the browser.
 - For smooth segmentation, generally go with `compresso+br` for the best compression ratio and almost top performance. `crackle+br` gives superior compression and performance to `compresso`, but is experimental.
 - For noisy segmentation, go with `cseg+br` for the best compression and top performance.
 - If you use crackle, please communicate with Will Silversmith.
