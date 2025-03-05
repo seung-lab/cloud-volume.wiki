@@ -35,6 +35,6 @@ If you don't specify it up-front, the LRU will not be used. The LRU stores the i
 
 You can improve decoding speed at the expense of memory usage by specifying `CloudVolume(..., lru_encoding='raw')`. You can also improve LRU capacity at the slight expense of decoding speed and at the cost of a recompression cycle by specifying `lru_encoding='crackle'`. Of course, both of these tips assume that the native encoding is something else (e.g. `cseg`, which is most common).
 
-It may be advantageous to sort your points before submitting them to `cv.scattered_points` so that nearby points are relatively closer to each other in linear sequence. This will take better advantage of the LRU. Sorting based on a single dimension is often enough, but in some situations, it may make sense to reach for DBSCAN (an efficient implementation can be found here: https://github.com/wangyiqiu/dbscan-python).
+It may be advantageous to sort your points before submitting them to `cv.scattered_points` so that nearby points are relatively closer to each other in linear sequence. This will take better advantage of the LRU. Sorting based on a single dimension is often enough, but in some situations, it may make sense to reach for DBSCAN (an efficient implementation can be found here: https://github.com/wangyiqiu/dbscan-python). Better clustering allows you to use a smaller LRU.
 
 For graphene volumes, it is even more recommended to use `scattered_points` because the additional decoding request to the PyChunkGraph server will be batched.
