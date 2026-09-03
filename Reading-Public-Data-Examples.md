@@ -44,7 +44,8 @@ view(img)
 Working with segmentation is very similar, but you may also have access to meshes and skeletons. This dataset only has meshes, so we won't demonstrate skeletons in this example. In the previous example, we were reading from the `image_color_corrected` layer, but in this one we'll read from the `ground_truth` layer.
 
 ```python
-from cloudvolume import CloudVolume, view 
+from cloudvolume import CloudVolume
+import microviewer
 
 cv = CloudVolume(
     'https://storage.googleapis.com/neuroglancer-public-data/kasthuri2011/ground_truth',
@@ -55,11 +56,11 @@ cv = CloudVolume(
 
 img = cv.download_point( (5188, 9096, 1198), mip=0, size=(512, 512, 64) )
 
-# segmentation=True activates the segmentation mode
+# seg=True activates the segmentation mode
 # of the microviewer. If it was False, it would display
 # as a raw image, which might be very dark if the label
 # values are small.
-view(img, segmentation=True)
+microviewer.view(img, seg=True)
 
 # Get as mesh object
 mesh = cv.mesh.get(13)
